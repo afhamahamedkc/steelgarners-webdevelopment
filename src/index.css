@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
+  --color-canvas: #f5f4f0;
+  --color-surface: #ffffff;
+  --color-galv: #eae7df;
+  --color-rule: #d3d0c7;
+  --color-rule-strong: #b9b5aa;
+  --color-steel: #16202a;
+  --color-steel-soft: #243240;
+  --color-ink: #1a232c;
+  --color-ink-muted: #404e5c;
+  --color-rust: #b93c0b;
+  --color-rust-dark: #932e07;
+  --color-rust-tint: #fcf0ea;
+  --color-wa: #157a3a;
+  --color-wa-dark: #10602d;
+  --color-wa-tint: #ebf7ef;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled),
+  a[href],
+  select,
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-rust);
+    outline-offset: 2px;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.slat-rule {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.14) 0px,
+    rgba(255, 255, 255, 0.14) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}

@@ -1,0 +1,151 @@
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { COPY, MATERIAL_ITEMS, type Lang, buildWhatsAppUrl } from '../data/business';
+import { WhatsAppIcon } from './Icons';
+
+interface MaterialsSectionProps {
+  lang: Lang;
+}
+
+export function MaterialsSection({ lang }: MaterialsSectionProps) {
+  const [photoTab, setPhotoTab] = useState<'warehouse' | 'spares'>('warehouse');
+  const t = COPY[lang];
+
+  return (
+    <section id="materials" className="bg-canvas py-16 sm:py-22 border-b border-rule">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <p className="text-[14px] font-bold tracking-[0.06em] uppercase text-rust">
+            {t.materialsEyebrow}
+          </p>
+          <h2 className="mt-2 text-[30px] sm:text-[38px] font-extrabold text-steel tracking-tight leading-tight">
+            {t.materialsTitle}
+          </h2>
+          <p className="mt-3 text-[17px] sm:text-[18px] text-ink-muted leading-relaxed">
+            {t.materialsSubtitle}
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Sticky Stock Showcase */}
+          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+            <div className="rounded-lg border border-rule-strong bg-surface overflow-hidden">
+              <div className="grid grid-cols-2 border-b border-rule">
+                <button
+                  type="button"
+                  onClick={() => setPhotoTab('warehouse')}
+                  className={`py-3.5 px-3 text-[14px] sm:text-[15px] font-bold text-center transition-colors ${
+                    photoTab === 'warehouse'
+                      ? 'bg-steel text-white'
+                      : 'bg-galv text-steel hover:bg-rule/60'
+                  }`}
+                >
+                  {t.tabWarehouse}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhotoTab('spares')}
+                  className={`py-3.5 px-3 text-[14px] sm:text-[15px] font-bold text-center border-l border-rule transition-colors ${
+                    photoTab === 'spares'
+                      ? 'bg-steel text-white'
+                      : 'bg-galv text-steel hover:bg-rule/60'
+                  }`}
+                >
+                  {t.tabSpares}
+                </button>
+              </div>
+
+              <div className="aspect-[16/10] w-full bg-galv overflow-hidden">
+                {photoTab === 'warehouse' ? (
+                  <img
+                    src="./images/shutter-materials.jpg"
+                    alt="Bundled galvanized iron rolling shutter slat strips, side channels, pipes, and red-oxide angle bars"
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center"
+                  />
+                ) : (
+                  <img
+                    src="./images/shutter-spares.jpg"
+                    alt="Rolling shutter spare parts including coiled helical tension springs, pulley box, center lock with keys, bearings, and brackets"
+                    loading="lazy"
+                    className="w-full h-full object-cover object-center"
+                  />
+                )}
+              </div>
+            </div>
+
+            {/* Straightforward Wholesale / Bulk Prompt */}
+            <div className="rounded-lg border border-rule-strong bg-surface p-6">
+              <h3 className="text-[19px] font-extrabold text-steel leading-snug">
+                {t.bulkTitle}
+              </h3>
+              <p className="mt-2 text-[16px] text-ink-muted leading-relaxed">
+                {t.bulkDesc}
+              </p>
+              <a
+                href={buildWhatsAppUrl(t.bulkWaMsg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-md bg-wa hover:bg-wa-dark text-white font-bold text-[16px] px-5 min-h-[50px] transition-colors"
+              >
+                <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                <span>{t.bulkCta}</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Right Ruled Hardware Specification Sheet */}
+          <div className="lg:col-span-7 rounded-lg border border-rule-strong bg-surface overflow-hidden">
+            {/* Desktop Column Header */}
+            <div className="hidden sm:grid sm:grid-cols-12 gap-4 bg-steel text-white px-6 py-3.5 text-[14px] font-bold tracking-[0.04em] uppercase">
+              <div className="col-span-6">{t.colItem}</div>
+              <div className="col-span-4">{t.colSpec}</div>
+              <div className="col-span-2 text-right">{t.colAction}</div>
+            </div>
+
+            <ul className="divide-y divide-rule">
+              {MATERIAL_ITEMS.map((item) => {
+                const msg = `Hello Mujeeb Rahman (Steel Garners), please share today's price and stock for: ${item.nameEn} (${item.specEn}).`;
+                return (
+                  <li
+                    key={item.nameEn}
+                    className="px-5 sm:px-6 py-4.5 hover:bg-canvas/70 transition-colors"
+                  >
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-4 items-start sm:items-center">
+                      <div className="sm:col-span-6">
+                        <p className="text-[17px] font-bold text-steel leading-snug">
+                          {lang === 'ml' ? item.nameMl : item.nameEn}
+                        </p>
+                        <p className="mt-0.5 text-[15px] text-ink-muted leading-snug">
+                          {lang === 'ml' ? item.useMl : item.useEn}
+                        </p>
+                      </div>
+
+                      <div className="sm:col-span-4">
+                        <span className="inline-block text-[14px] sm:text-[15px] font-semibold text-steel bg-galv px-2.5 py-1 rounded border border-rule">
+                          {lang === 'ml' ? item.specMl : item.specEn}
+                        </span>
+                      </div>
+
+                      <div className="sm:col-span-2 sm:text-right pt-1 sm:pt-0">
+                        <a
+                          href={buildWhatsAppUrl(msg)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[15px] font-bold text-rust hover:text-rust-dark underline underline-offset-4 decoration-rust/50 hover:decoration-rust min-h-[36px]"
+                        >
+                          <span>{t.inquireBtn}</span>
+                          <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
