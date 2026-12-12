@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import {
   Check,
   CheckCircle2,
@@ -25,8 +25,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const [place, setPlace] = useState('');
   const [needIndex, setNeedIndex] = useState(0);
   const [note, setNote] = useState('');
-  const [error, setError] = useState('');
+  const [error, setError] = useState<'name' | 'phone' | 'place' | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const formHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     if (!copied) return;
@@ -46,34 +47,46 @@ export function ContactSection({ lang }: ContactSectionProps) {
       textarea.style.opacity = '0';
       document.body.appendChild(textarea);
       textarea.select();
-      document.execCommand('copy');
-      document.body.removeChild(textarea);
-      setCopied(true);
+      try {
+        setCopied(document.execCommand('copy'));
+      } finally {
+        textarea.remove();
+      }
     }
+  }
+
+  function showRequest(showSummary: boolean) {
+    setSubmitted(showSummary);
+    formHeading.current?.focus({ preventScroll: true });
+    formHeading.current?.scrollIntoView({ block: 'start' });
   }
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    const trimmedName = name.trim();
-    const digits = phone.replace(/\D/g, '');
-    const trimmedPlace = place.trim();
-
-    if (!trimmedName) {
-      setError(t.formErrorName);
+    const validPhone = /^(?:\+?91|0)?\d{10}$/.test(phone.replace(/[\s()-]/g, ''));
+    const invalid = !name.trim() ? 'name' : !validPhone ? 'phone' : !place.trim() ? 'place' : null;
+    setError(invalid);
+    if (invalid) {
+      document.getElementById(`cb-${invalid}`)?.focus();
       return;
     }
-    if (digits.length < 10) {
-      setError(t.formErrorPhone);
-      return;
-    }
-    if (!trimmedPlace) {
-      setError(t.formErrorPlace);
-      return;
-    }
-
-    setError('');
-    setSubmitted(true);
+    showRequest(true);
   }
+
+  const fields = [
+    {
+      id: 'name', label: t.fieldName, value: name, set: setName,
+      hint: t.fieldNamePlaceholder, error: t.formErrorName, autoComplete: 'name',
+    },
+    {
+      id: 'phone', label: t.fieldPhone, value: phone, set: setPhone,
+      hint: t.fieldPhonePlaceholder, error: t.formErrorPhone, autoComplete: 'tel',
+    },
+    {
+      id: 'place', label: t.fieldPlace, value: place, set: setPlace,
+      hint: t.fieldPlacePlaceholder, error: t.formErrorPlace, autoComplete: 'address-level2',
+    },
+  ];
 
   const selectedNeedEn = COPY.en.needs[needIndex] ?? COPY.en.needs[0];
   const callbackWhatsAppMessage = [
@@ -105,10 +118,8 @@ export function ContactSection({ lang }: ContactSectionProps) {
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Shop Details & Map */}
           <div className="lg:col-span-6 space-y-6">
             <div className="rounded-lg border border-rule-strong bg-surface p-6 sm:p-8 divide-y divide-rule">
-              {/* Owner */}
               <div className="pb-5 flex items-start gap-4">
                 <div className="w-11 h-11 rounded-md bg-galv border border-rule flex items-center justify-center shrink-0 mt-0.5">
                   <User className="w-5 h-5 text-steel" aria-hidden="true" />
@@ -119,7 +130,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 </div>
               </div>
 
-              {/* Phone + Copy */}
               <div className="py-5 flex items-start gap-4">
                 <div className="w-11 h-11 rounded-md bg-rust-tint border border-rust/30 flex items-center justify-center shrink-0 mt-0.5">
                   <Phone className="w-5 h-5 text-rust" aria-hidden="true" />
@@ -135,6 +145,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   <div className="mt-2.5 flex flex-wrap gap-2.5">
                     <button
                       type="button"
+                      aria-live="polite"
                       onClick={handleCopyPhone}
                       className="inline-flex items-center gap-1.5 rounded-md border border-rule-strong bg-canvas hover:bg-galv px-3.5 min-h-[40px] text-[14px] font-bold text-steel transition-colors"
                     >
@@ -164,7 +175,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 </div>
               </div>
 
-              {/* Address */}
               <div className="py-5 flex items-start gap-4">
                 <div className="w-11 h-11 rounded-md bg-galv border border-rule flex items-center justify-center shrink-0 mt-0.5">
                   <MapPin className="w-5 h-5 text-steel" aria-hidden="true" />
@@ -186,7 +196,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 </div>
               </div>
 
-              {/* Working Hours */}
               <div className="py-5 flex items-start gap-4">
                 <div className="w-11 h-11 rounded-md bg-galv border border-rule flex items-center justify-center shrink-0 mt-0.5">
                   <Clock className="w-5 h-5 text-steel" aria-hidden="true" />
@@ -198,7 +207,6 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 </div>
               </div>
 
-              {/* Service Areas */}
               <div className="pt-5">
                 <p className="text-[14px] font-semibold text-ink-muted">{t.labelAreas}</p>
                 <p className="mt-1.5 text-[16px] text-steel font-medium leading-relaxed">
@@ -207,10 +215,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
               </div>
             </div>
 
-            {/* Embedded Area Map */}
             <div className="rounded-lg border border-rule-strong overflow-hidden bg-galv">
               <iframe
-                title="Map showing Athinhal, Kanhangad, Kasaragod, Kerala"
+                title="Map showing Steel Garners, Ahingal, Kanhangad, Kerala"
                 src={BUSINESS.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -219,15 +226,18 @@ export function ContactSection({ lang }: ContactSectionProps) {
             </div>
           </div>
 
-          {/* Right Dead-Simple Callback Form */}
           <div className="lg:col-span-6 rounded-lg border border-rule-strong bg-surface p-6 sm:p-8">
-            <h3 className="text-[24px] sm:text-[26px] font-extrabold text-steel leading-snug">
+            <h3
+              ref={formHeading}
+              tabIndex={-1}
+              className="scroll-mt-[calc(var(--site-header)+3rem)] text-[24px] sm:text-[26px] font-extrabold text-steel leading-snug"
+            >
               {t.formTitle}
             </h3>
             <p className="mt-1.5 text-[16px] text-ink-muted">{t.formSub}</p>
 
             {submitted ? (
-              <div className="mt-6 rounded-lg border-2 border-wa bg-wa-tint p-6">
+              <div className="reveal mt-6 rounded-lg border-2 border-wa bg-wa-tint p-3 sm:p-6 wrap-anywhere">
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="w-7 h-7 text-wa shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
@@ -238,7 +248,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   </div>
                 </div>
 
-                <dl className="mt-5 bg-surface rounded-md border border-rule p-4 space-y-2 text-[15px] sm:text-[16px]">
+                <dl className="mt-5 bg-surface rounded-md border border-rule p-4 space-y-2 text-[15px] sm:text-[16px] max-sm:[&>div]:flex-col max-sm:[&>div]:gap-0.5 max-sm:[&_dd]:text-left">
                   <div className="flex justify-between gap-3">
                     <dt className="text-ink-muted">{t.fieldName}:</dt>
                     <dd className="font-bold text-steel text-right">{name.trim()}</dd>
@@ -263,7 +273,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   )}
                 </dl>
 
-                <div className="mt-5 space-y-3">
+                <div className="mt-5 space-y-3 text-center [&>a]:py-2 max-sm:[&>a]:px-2 max-sm:[&>a]:text-base">
                   <a
                     href={buildWhatsAppUrl(callbackWhatsAppMessage)}
                     target="_blank"
@@ -284,7 +294,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
 
                   <button
                     type="button"
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => showRequest(false)}
                     className="w-full py-2.5 text-[15px] font-bold text-steel underline underline-offset-4 hover:text-rust"
                   >
                     {t.formReset}
@@ -293,56 +303,33 @@ export function ContactSection({ lang }: ContactSectionProps) {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-                <div>
-                  <label htmlFor="cb-name" className="block text-[16px] font-bold text-steel mb-1.5">
-                    {t.fieldName} *
-                  </label>
-                  <input
-                    id="cb-name"
-                    type="text"
-                    autoComplete="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder={t.fieldNamePlaceholder}
-                    className="w-full min-h-[52px] rounded-md border-2 border-rule-strong bg-surface px-4 text-[17px] text-steel placeholder:text-ink-muted/65 focus:border-steel focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="cb-phone"
-                    className="block text-[16px] font-bold text-steel mb-1.5"
-                  >
-                    {t.fieldPhone} *
-                  </label>
-                  <input
-                    id="cb-phone"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder={t.fieldPhonePlaceholder}
-                    className="w-full min-h-[52px] rounded-md border-2 border-rule-strong bg-surface px-4 text-[17px] text-steel tabular-nums placeholder:text-ink-muted/65 focus:border-steel focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="cb-place"
-                    className="block text-[16px] font-bold text-steel mb-1.5"
-                  >
-                    {t.fieldPlace} *
-                  </label>
-                  <input
-                    id="cb-place"
-                    type="text"
-                    value={place}
-                    onChange={(e) => setPlace(e.target.value)}
-                    placeholder={t.fieldPlacePlaceholder}
-                    className="w-full min-h-[52px] rounded-md border-2 border-rule-strong bg-surface px-4 text-[17px] text-steel placeholder:text-ink-muted/65 focus:border-steel focus:outline-none"
-                  />
-                </div>
+                {fields.map((field) => (
+                  <div key={field.id}>
+                    <label htmlFor={`cb-${field.id}`} className="block text-[16px] font-bold text-steel mb-1.5">
+                      {field.label} *
+                    </label>
+                    <input
+                      id={`cb-${field.id}`}
+                      type={field.id === 'phone' ? 'tel' : 'text'}
+                      autoComplete={field.autoComplete}
+                      required
+                      value={field.value}
+                      aria-invalid={error === field.id}
+                      aria-describedby={error === field.id ? 'cb-error' : undefined}
+                      onChange={(e) => {
+                        field.set(e.target.value);
+                        if (error === field.id) setError(null);
+                      }}
+                      placeholder={field.hint}
+                      className="w-full min-h-[52px] rounded-md border-2 border-rule-strong bg-surface px-4 text-[17px] text-steel tabular-nums placeholder:text-ink-muted/65 focus:border-steel focus:outline-none aria-invalid:border-rust"
+                    />
+                    {error === field.id && (
+                      <p id="cb-error" role="alert" className="mt-1.5 text-[15px] font-bold text-rust">
+                        {field.error}
+                      </p>
+                    )}
+                  </div>
+                ))}
 
                 <fieldset>
                   <legend className="block text-[16px] font-bold text-steel mb-2">
@@ -384,18 +371,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   />
                 </div>
 
-                {error && (
-                  <p
-                    role="alert"
-                    className="rounded-md bg-rust-tint border border-rust px-4 py-3 text-[15px] font-bold text-rust"
-                  >
-                    {error}
-                  </p>
-                )}
-
                 <button
                   type="submit"
-                  className="w-full rounded-md bg-rust hover:bg-rust-dark text-white font-bold text-[18px] px-6 min-h-[56px] transition-colors"
+                  className="w-full rounded-md bg-rust hover:bg-rust-dark text-white font-bold text-[18px] px-4 py-2 min-h-[56px] transition-colors"
                 >
                   {t.formSubmit}
                 </button>

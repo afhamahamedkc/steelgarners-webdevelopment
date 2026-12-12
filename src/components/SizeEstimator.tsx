@@ -135,7 +135,7 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
           <p className="text-[14px] font-bold tracking-[0.06em] uppercase text-rust">
             {t.estEyebrow}
           </p>
-          <h2 className="mt-2 text-[30px] sm:text-[38px] font-extrabold text-steel tracking-tight leading-tight">
+          <h2 className="mt-2 text-[30px] sm:text-[38px] font-extrabold text-steel tracking-tight leading-tight text-balance">
             {t.estTitle}
           </h2>
           <p className="mt-3 text-[17px] sm:text-[18px] text-ink-muted leading-relaxed">
@@ -144,9 +144,7 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
         </div>
 
         <div className="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-          {/* Left Simple Controls */}
           <div className="lg:col-span-7 rounded-lg border border-rule-strong bg-surface p-6 sm:p-8 space-y-7">
-            {/* Quick Size Presets */}
             <div>
               <p className="text-[15px] font-bold text-steel">{t.estPresetsLabel}</p>
               <div className="mt-3 flex flex-wrap gap-2.5">
@@ -156,6 +154,7 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
                     <button
                       key={preset.labelEn}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => {
                         setWidthInput(String(preset.w));
                         setHeightInput(String(preset.h));
@@ -174,9 +173,7 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
               </div>
             </div>
 
-            {/* Big Accessible Dimension Steppers */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-              {/* Width */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 items-end gap-5">
               <div>
                 <label
                   htmlFor="shutter-width"
@@ -216,7 +213,6 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
                 </div>
               </div>
 
-              {/* Height */}
               <div>
                 <label
                   htmlFor="shutter-height"
@@ -256,7 +252,6 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
                 </div>
               </div>
 
-              {/* Quantity */}
               <div>
                 <label
                   htmlFor="shutter-qty"
@@ -297,7 +292,6 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
               </div>
             </div>
 
-            {/* Shutter Type Selection */}
             <div>
               <p className="text-[15px] font-bold text-steel mb-3">{t.estTypeLabel}</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -339,7 +333,6 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
             )}
           </div>
 
-          {/* Right Printed-Slip Specification Summary */}
           <aside className="lg:col-span-5 rounded-lg border-2 border-steel bg-surface overflow-hidden shadow-xs">
             <div className="bg-steel text-white px-6 py-5 border-b-4 border-rust">
               <p className="text-[13px] font-bold tracking-[0.07em] uppercase text-[#F28C5E]">
@@ -348,16 +341,16 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
               <p className="mt-1 text-[16px] font-semibold text-white/90">{t.estSlipSub}</p>
             </div>
 
-            <div className="p-6">
-              <div className="bg-canvas border border-rule rounded-md p-4 flex items-baseline justify-between gap-3">
+            <div className="p-6 @container">
+              <div aria-live="polite" aria-atomic="true" className="bg-canvas border border-rule rounded-md p-4 flex flex-wrap items-baseline justify-between gap-3">
                 <span className="text-[16px] font-bold text-steel">{t.estRowTotalArea}</span>
                 <span className="text-[32px] font-extrabold text-steel tabular-nums leading-none">
                   {totalArea}{' '}
-                  <span className="text-[16px] font-bold text-ink-muted">{t.estSqFt}</span>
+                  <span className="text-[16px] font-bold text-ink-muted whitespace-nowrap">{t.estSqFt}</span>
                 </span>
               </div>
 
-              <dl className="mt-5 divide-y divide-rule text-[15px] sm:text-[16px]">
+              <dl className="mt-5 divide-y divide-rule text-[15px] sm:text-[16px] wrap-anywhere">
                 <div className="py-3 flex justify-between gap-4">
                   <dt className="text-ink-muted">{t.estRowType}</dt>
                   <dd className="font-bold text-steel text-right">
@@ -374,15 +367,15 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
                   <dt className="text-ink-muted">{t.estRowQty}</dt>
                   <dd className="font-bold text-steel tabular-nums text-right">{quantity}</dd>
                 </div>
-                <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                <div className="py-3 flex flex-col @sm:flex-row @sm:justify-between gap-1 @sm:gap-4">
                   <dt className="text-ink-muted shrink-0">{t.estRowGauge}</dt>
-                  <dd className="font-bold text-steel sm:text-right">
+                  <dd className="font-bold text-steel @sm:text-right">
                     {lang === 'ml' ? recommendedGaugeMl : recommendedGaugeEn}
                   </dd>
                 </div>
-                <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1 sm:gap-4">
+                <div className="py-3 flex flex-col @sm:flex-row @sm:justify-between gap-1 @sm:gap-4">
                   <dt className="text-ink-muted shrink-0">{t.estRowLift}</dt>
-                  <dd className="font-bold text-steel sm:text-right">
+                  <dd className="font-bold text-steel @sm:text-right">
                     {lang === 'ml' ? recommendedLiftMl : recommendedLiftEn}
                   </dd>
                 </div>
@@ -397,7 +390,7 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
                   href={buildWhatsAppUrl(whatsappSummary)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2.5 rounded-md bg-wa hover:bg-wa-dark text-white font-bold text-[17px] px-5 min-h-[54px] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2.5 rounded-md bg-wa hover:bg-wa-dark text-white text-center font-bold text-[17px] px-3 py-2 min-h-[54px] transition-colors"
                 >
                   <WhatsAppIcon className="w-6 h-6 shrink-0" />
                   <span>{t.estSendWa}</span>

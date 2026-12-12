@@ -10,6 +10,9 @@ interface MaterialsSectionProps {
 export function MaterialsSection({ lang }: MaterialsSectionProps) {
   const [photoTab, setPhotoTab] = useState<'warehouse' | 'spares'>('warehouse');
   const t = COPY[lang];
+  const stockColumns = lang === 'ml'
+    ? 'sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)_7rem]'
+    : 'sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)_5.75rem]';
 
   return (
     <section id="materials" className="bg-canvas py-16 sm:py-22 border-b border-rule">
@@ -27,12 +30,12 @@ export function MaterialsSection({ lang }: MaterialsSectionProps) {
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Left Sticky Stock Showcase */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+          <div className="lg:col-span-5 lg:sticky lg:top-36 space-y-5">
             <div className="rounded-lg border border-rule-strong bg-surface overflow-hidden">
               <div className="grid grid-cols-2 border-b border-rule">
                 <button
                   type="button"
+                  aria-pressed={photoTab === 'warehouse'}
                   onClick={() => setPhotoTab('warehouse')}
                   className={`py-3.5 px-3 text-[14px] sm:text-[15px] font-bold text-center transition-colors ${
                     photoTab === 'warehouse'
@@ -44,6 +47,7 @@ export function MaterialsSection({ lang }: MaterialsSectionProps) {
                 </button>
                 <button
                   type="button"
+                  aria-pressed={photoTab === 'spares'}
                   onClick={() => setPhotoTab('spares')}
                   className={`py-3.5 px-3 text-[14px] sm:text-[15px] font-bold text-center border-l border-rule transition-colors ${
                     photoTab === 'spares'
@@ -56,25 +60,18 @@ export function MaterialsSection({ lang }: MaterialsSectionProps) {
               </div>
 
               <div className="aspect-[16/10] w-full bg-galv overflow-hidden">
-                {photoTab === 'warehouse' ? (
-                  <img
-                    src="./images/shutter-materials.jpg"
-                    alt="Bundled galvanized iron rolling shutter slat strips, side channels, pipes, and red-oxide angle bars"
-                    loading="lazy"
-                    className="w-full h-full object-cover object-center"
-                  />
-                ) : (
-                  <img
-                    src="./images/shutter-spares.jpg"
-                    alt="Rolling shutter spare parts including coiled helical tension springs, pulley box, center lock with keys, bearings, and brackets"
-                    loading="lazy"
-                    className="w-full h-full object-cover object-center"
-                  />
-                )}
+                <img
+                  key={photoTab}
+                  src={photoTab === 'warehouse' ? './images/shutter-materials.jpg' : './images/shutter-spares.jpg'}
+                  alt={photoTab === 'warehouse'
+                    ? 'Bundled galvanized iron rolling shutter slat strips, side channels, pipes, and red-oxide angle bars'
+                    : 'Rolling shutter spare parts including coiled helical tension springs, pulley box, center lock with keys, bearings, and brackets'}
+                  loading="lazy"
+                  className="photo-change w-full h-full object-cover object-center"
+                />
               </div>
             </div>
 
-            {/* Straightforward Wholesale / Bulk Prompt */}
             <div className="rounded-lg border border-rule-strong bg-surface p-6">
               <h3 className="text-[19px] font-extrabold text-steel leading-snug">
                 {t.bulkTitle}
@@ -94,13 +91,11 @@ export function MaterialsSection({ lang }: MaterialsSectionProps) {
             </div>
           </div>
 
-          {/* Right Ruled Hardware Specification Sheet */}
-          <div className="lg:col-span-7 rounded-lg border border-rule-strong bg-surface overflow-hidden">
-            {/* Desktop Column Header */}
-            <div className="hidden sm:grid sm:grid-cols-12 gap-4 bg-steel text-white px-6 py-3.5 text-[14px] font-bold tracking-[0.04em] uppercase">
-              <div className="col-span-6">{t.colItem}</div>
-              <div className="col-span-4">{t.colSpec}</div>
-              <div className="col-span-2 text-right">{t.colAction}</div>
+          <div className="lg:col-span-7 rounded-lg border border-rule-strong bg-surface overflow-hidden wrap-anywhere">
+            <div className={`hidden sm:grid ${stockColumns} gap-4 bg-steel text-white px-6 py-3.5 text-[14px] font-bold tracking-[0.04em] uppercase`}>
+              <div>{t.colItem}</div>
+              <div>{t.colSpec}</div>
+              <div className="text-right">{t.colAction}</div>
             </div>
 
             <ul className="divide-y divide-rule">
@@ -111,8 +106,8 @@ export function MaterialsSection({ lang }: MaterialsSectionProps) {
                     key={item.nameEn}
                     className="px-5 sm:px-6 py-4.5 hover:bg-canvas/70 transition-colors"
                   >
-                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-4 items-start sm:items-center">
-                      <div className="sm:col-span-6">
+                    <div className={`grid grid-cols-1 ${stockColumns} gap-2.5 sm:gap-4 items-start sm:items-center`}>
+                      <div>
                         <p className="text-[17px] font-bold text-steel leading-snug">
                           {lang === 'ml' ? item.nameMl : item.nameEn}
                         </p>
@@ -121,15 +116,16 @@ export function MaterialsSection({ lang }: MaterialsSectionProps) {
                         </p>
                       </div>
 
-                      <div className="sm:col-span-4">
+                      <div>
                         <span className="inline-block text-[14px] sm:text-[15px] font-semibold text-steel bg-galv px-2.5 py-1 rounded border border-rule">
                           {lang === 'ml' ? item.specMl : item.specEn}
                         </span>
                       </div>
 
-                      <div className="sm:col-span-2 sm:text-right pt-1 sm:pt-0">
+                      <div className="sm:text-right pt-1 sm:pt-0">
                         <a
                           href={buildWhatsAppUrl(msg)}
+                          aria-label={`${t.inquireBtn}: ${lang === 'ml' ? item.nameMl : item.nameEn}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-[15px] font-bold text-rust hover:text-rust-dark underline underline-offset-4 decoration-rust/50 hover:decoration-rust min-h-[36px]"

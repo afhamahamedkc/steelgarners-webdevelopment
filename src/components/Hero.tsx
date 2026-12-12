@@ -8,6 +8,9 @@ interface HeroProps {
 
 export function Hero({ lang }: HeroProps) {
   const t = COPY[lang];
+  const actionClass = `inline-flex items-center justify-center gap-2.5 rounded-md text-white font-bold text-[17px] sm:text-base px-3 min-h-14 transition-colors shadow-xs ${
+    lang === 'ml' ? '@xl:px-4 @xl:text-[17px]' : '@lg:px-5 @lg:text-[17px] @[34rem]:px-6 @[34rem]:text-lg'
+  }`;
 
   const trustItems = [
     { icon: UserCheck, title: t.trust1Title, sub: t.trust1Sub },
@@ -20,8 +23,7 @@ export function Hero({ lang }: HeroProps) {
     <section id="top" className="bg-canvas">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-18">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Plain-Spoken High-Contrast Intro */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 @container">
             <p className="text-[13px] sm:text-[14px] font-bold tracking-[0.07em] text-rust uppercase border-l-4 border-rust pl-3">
               {t.heroEyebrow}
             </p>
@@ -40,11 +42,10 @@ export function Hero({ lang }: HeroProps) {
               {t.heroSubtitle}
             </p>
 
-            {/* Primary Thumb-Friendly Actions */}
-            <div className="mt-7 flex flex-col sm:flex-row gap-3.5">
+            <div className={`mt-7 flex flex-col gap-3.5 ${lang === 'ml' ? 'sm:@lg:flex-row' : 'sm:flex-row'}`}>
               <a
                 href={BUSINESS.telHref}
-                className="inline-flex items-center justify-center gap-2.5 rounded-md bg-rust hover:bg-rust-dark text-white font-bold text-[17px] sm:text-[18px] px-6 min-h-[56px] transition-colors tabular-nums shadow-xs"
+                className={`${actionClass} bg-rust hover:bg-rust-dark tabular-nums`}
               >
                 <Phone className="w-5 h-5 shrink-0" aria-hidden="true" />
                 <span>{t.heroCallCta}</span>
@@ -54,15 +55,14 @@ export function Hero({ lang }: HeroProps) {
                 href={buildWhatsAppUrl(t.heroWaMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 rounded-md bg-wa hover:bg-wa-dark text-white font-bold text-[17px] sm:text-[18px] px-6 min-h-[56px] transition-colors shadow-xs"
+                className={`${actionClass} bg-wa hover:bg-wa-dark`}
               >
                 <WhatsAppIcon className="w-6 h-6 shrink-0" />
                 <span>{t.heroWaCta}</span>
               </a>
             </div>
 
-            {/* Quiet Factual Summary Row */}
-            <dl className="mt-8 pt-6 border-t border-rule grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+            <dl className="mt-8 pt-6 border-t border-rule grid grid-cols-1 sm:grid-cols-[1fr_1.2fr_1fr] gap-4 text-pretty">
               <div>
                 <dt className="text-[15px] font-bold text-steel">{t.heroFact1Title}</dt>
                 <dd className="mt-0.5 text-[14px] text-ink-muted">{t.heroFact1Sub}</dd>
@@ -78,28 +78,30 @@ export function Hero({ lang }: HeroProps) {
             </dl>
           </div>
 
-          {/* Framed Architectural Photograph */}
           <div className="lg:col-span-6">
             <figure className="overflow-hidden rounded-lg border border-rule-strong bg-steel shadow-sm">
               <div className="aspect-[16/11] w-full overflow-hidden bg-galv">
                 <img
                   src="./images/hero-shutter.jpg"
                   alt="Newly fitted galvanized iron rolling shutters on a commercial shopfront in Kerala"
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-center"
                 />
               </div>
-              <figcaption className="bg-steel text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 border-t-2 border-rust">
+              <figcaption className="bg-steel text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4 border-t-2 border-rust text-balance">
                 <span className="text-[13px] font-bold tracking-[0.06em] uppercase text-white">
                   {t.heroCaptionTop}
                 </span>
-                <span className="text-[14px] text-white/85">{t.heroCaptionSub}</span>
+                <span className="text-[14px] text-white/85 sm:text-right">
+                  <span className="inline-block">18G &middot; 20G &middot; 22G</span>{' '}
+                  <span className="inline-block">{t.heroCaptionSub}</span>
+                </span>
               </figcaption>
             </figure>
           </div>
         </div>
       </div>
 
-      {/* Industrial Slate Assurance Band */}
       <div className="bg-steel text-white slat-rule border-y border-steel-soft">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-white/15">
@@ -112,7 +114,7 @@ export function Hero({ lang }: HeroProps) {
                   </div>
                   <div>
                     <p className="text-[16px] font-bold text-white leading-snug">{item.title}</p>
-                    <p className="mt-0.5 text-[14px] text-white/80 leading-snug">{item.sub}</p>
+                    <p className="mt-0.5 text-[14px] text-white/80 leading-snug text-pretty">{item.sub}</p>
                   </div>
                 </div>
               );

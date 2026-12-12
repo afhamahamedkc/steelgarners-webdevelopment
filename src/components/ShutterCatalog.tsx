@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { type KeyboardEvent, useState } from 'react';
 import { Phone } from 'lucide-react';
 import {
   BUSINESS,
@@ -30,6 +30,22 @@ export function ShutterCatalog({ lang }: ShutterCatalogProps) {
       ? SHUTTER_ITEMS
       : SHUTTER_ITEMS.filter((item) => item.category === activeCategory);
 
+  function navigateFilters(event: KeyboardEvent<HTMLButtonElement>, current: number) {
+    const count = filters.length;
+    const destinations: Record<string, number> = {
+      ArrowLeft: (current + count - 1) % count,
+      ArrowRight: (current + 1) % count,
+      Home: 0,
+      End: count - 1,
+    };
+    const destination = destinations[event.key];
+    if (destination === undefined) return;
+    event.preventDefault();
+    const category = filters[destination].key;
+    setActiveCategory(category);
+    document.getElementById(`filter-${category}`)?.focus();
+  }
+
   return (
     <section id="shutters" className="bg-surface py-16 sm:py-22 border-b border-rule">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -45,20 +61,23 @@ export function ShutterCatalog({ lang }: ShutterCatalogProps) {
           </p>
         </div>
 
-        {/* High-Contrast Large Filter Buttons */}
         <div
           role="tablist"
           aria-label={t.shuttersTitle}
           className="mt-7 flex flex-wrap gap-2.5"
         >
-          {filters.map((filter) => {
+          {filters.map((filter, index) => {
             const isSelected = activeCategory === filter.key;
             return (
               <button
                 key={filter.key}
+                id={`filter-${filter.key}`}
                 type="button"
                 role="tab"
+                tabIndex={isSelected ? 0 : -1}
+                aria-controls="shutter-results"
                 aria-selected={isSelected}
+                onKeyDown={(event) => navigateFilters(event, index)}
                 onClick={() => setActiveCategory(filter.key)}
                 className={`min-h-[46px] px-5 rounded-md text-[15px] sm:text-[16px] font-bold border transition-colors ${
                   isSelected
@@ -72,8 +91,12 @@ export function ShutterCatalog({ lang }: ShutterCatalogProps) {
           })}
         </div>
 
-        {/* Spacious 2-Column Catalog Grid */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-7">
+        <div
+          id="shutter-results"
+          role="tabpanel"
+          aria-labelledby={`filter-${activeCategory}`}
+          className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-7"
+        >
           {visibleItems.map((item) => (
             <article
               key={item.id}
@@ -88,7 +111,7 @@ export function ShutterCatalog({ lang }: ShutterCatalogProps) {
                 />
               </div>
 
-              <div className="p-6 sm:p-7 flex flex-col flex-1">
+              <div className="p-6 sm:p-7 flex flex-col flex-1 @container">
                 <p className="text-[13px] font-bold tracking-[0.05em] uppercase text-rust">
                   {lang === 'ml' ? item.tagMl : item.tagEn}
                 </p>
@@ -101,30 +124,28 @@ export function ShutterCatalog({ lang }: ShutterCatalogProps) {
                   {lang === 'ml' ? item.descMl : item.descEn}
                 </p>
 
-                {/* Neat Ruled Specification Rows */}
                 <dl className="mt-5 border-t border-rule divide-y divide-rule text-[15px] sm:text-[16px]">
                   {item.specs.map((spec) => (
                     <div
                       key={spec.labelEn}
-                      className="py-3 flex flex-col sm:flex-row sm:justify-between sm:gap-4"
+                      className="py-3 flex flex-col @sm:flex-row @sm:justify-between @sm:gap-4"
                     >
                       <dt className="font-semibold text-steel shrink-0">
                         {lang === 'ml' ? spec.labelMl : spec.labelEn}
                       </dt>
-                      <dd className="text-ink-muted sm:text-right">
+                      <dd className="text-ink-muted @sm:text-right">
                         {lang === 'ml' ? spec.valueMl : spec.valueEn}
                       </dd>
                     </div>
                   ))}
                 </dl>
 
-                {/* Clear Side-by-Side Actions */}
-                <div className="mt-auto pt-6 flex flex-col sm:flex-row gap-3">
+                <div className="mt-auto pt-6 flex flex-col @md:flex-row gap-3">
                   <a
                     href={buildWhatsAppUrl(item.whatsappMsgEn)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-md bg-wa hover:bg-wa-dark text-white font-bold text-[16px] px-4 min-h-[48px] transition-colors"
+                    className="@md:flex-1 inline-flex items-center justify-center gap-2 rounded-md bg-wa hover:bg-wa-dark text-white font-bold text-[16px] text-center py-2 px-4 min-h-[48px] transition-colors"
                   >
                     <WhatsAppIcon className="w-5 h-5 shrink-0" />
                     <span>{t.askRateWa}</span>
