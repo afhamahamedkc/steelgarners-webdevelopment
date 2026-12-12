@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans Malayalam";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/noto-sans-malayalam.woff2") format("woff2");
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+
 @theme {
   --font-sans: "Plus Jakarta Sans", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
   --color-canvas: #f5f4f0;
@@ -21,11 +38,31 @@
 
 @layer base {
   html {
+    --site-header: 8rem;
+    --contact-bar: 0rem;
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
+  }
+
+  /* Only page content needs clearance from the pinned navigation. */
+  main,
+  main :is([id], a, button),
+  main + footer a {
+    scroll-margin-block: var(--site-header) var(--contact-bar);
+  }
+
+  @media (width < 48rem) {
+    html {
+      --contact-bar: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   button:not(:disabled),
@@ -51,12 +88,34 @@
   }
 }
 
+#mobile-nav-drawer {
+  max-height: calc(100dvh - var(--site-header) - var(--contact-bar));
+}
+
 .slat-rule {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.14) 0px,
-    rgba(255, 255, 255, 0.14) 1px,
+    rgba(255, 255, 255, 0.07) 0px,
+    rgba(255, 255, 255, 0.07) 1px,
     transparent 1px,
     transparent 7px
   );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 200ms ease-out;
+  }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+
+  .photo-change {
+    animation: photo-change 300ms ease-out;
+  }
+
+  @keyframes photo-change {
+    from { opacity: 0.55; transform: scale(1.025); }
+  }
 }

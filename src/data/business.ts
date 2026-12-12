@@ -8,36 +8,12 @@ export const BUSINESS = {
   phoneShort: '98471 33527',
   telHref: 'tel:+919847133527',
   locality: 'Athinhal, Kanhangad',
-  addressFullEn: 'Steel Garners, Athinhal, Kanhangad, Kasaragod, Kerala',
-  addressFullMl: 'സ്റ്റീൽ ഗാർണേഴ്സ്, അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട്, കാസർഗോഡ്, കേരളം',
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Athinhal+Kanhangad+Kasaragod+Kerala',
-  mapsEmbedUrl:
-    'https://maps.google.com/maps?q=Athinhal,+Kanhangad,+Kerala&t=&z=14&ie=UTF8&iwloc=&output=embed',
-  serviceAreasEn: [
-    'Athinhal',
-    'Kanhangad Town',
-    'Hosdurg',
-    'Mavungal',
-    'Nileshwar',
-    'Udma',
-    'Bekal',
-    'Pallikkara',
-    'Cherkala',
-    'Kasaragod',
-  ],
-  serviceAreasMl: [
-    'അതിഞ്ഞാൽ',
-    'കാഞ്ഞങ്ങാട് ടൗൺ',
-    'ഹോസ്ദുർഗ്',
-    'മാവുങ്കാൽ',
-    'നീലേശ്വരം',
-    'ഉദുമ',
-    'ബേക്കൽ',
-    'പള്ളിക്കര',
-    'ചെർക്കള',
-    'കാസർഗോഡ്',
-  ],
+  addressFullEn: 'Steel Garners, Kasaragod – Kannur Road, Ahingal, Kanhangad, Kerala 671316',
+  addressFullMl: 'സ്റ്റീൽ ഗാർണേഴ്സ്, കാസർഗോഡ് – കണ്ണൂർ റോഡ്, അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട്, കേരളം 671316',
+  mapsUrl: 'https://maps.app.goo.gl/AU1E6gtMLis1R2Mz6',
+  mapsEmbedUrl: 'https://www.google.com/maps?cid=7892148060313300742&output=embed&z=15',
+  serviceAreasEn: ['All around Kerala and South India'],
+  serviceAreasMl: ['കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും'],
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {
@@ -190,9 +166,9 @@ export const SHUTTER_ITEMS: ShutterItem[] = [
     titleEn: 'Complete Fitting & On-Site Repair',
     titleMl: 'ഷട്ടർ ഫിറ്റിംഗും സൈറ്റ് റിപ്പയറും',
     descEn:
-      'Stuck, noisy, crooked, or heavy-to-lift shutter? Our local team inspects and fixes existing shutters properly across Kanhangad and nearby towns.',
+      'Stuck, noisy, crooked, or heavy-to-lift shutter? Our team inspects and fixes existing shutters across Kerala and South India.',
     descMl:
-      'പഴയ ഷട്ടർ ഉയർത്താൻ ഭാരം കൂടുക, കുടുങ്ങിപ്പോകുക, സ്പ്രിംഗ് പൊട്ടുക, ലോക്ക് കേടാകുക തുടങ്ങിയ ഏത് പ്രശ്നവും കാഞ്ഞങ്ങാടും സമീപ പ്രദേശങ്ങളിലും വന്ന് ശരിയാക്കി നൽകുന്നു.',
+      'പഴയ ഷട്ടർ ഉയർത്താൻ ഭാരം കൂടുക, കുടുങ്ങിപ്പോകുക, സ്പ്രിംഗ് പൊട്ടുക, ലോക്ക് കേടാകുക തുടങ്ങിയ ഏത് പ്രശ്നവും കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും വന്ന് ശരിയാക്കി നൽകുന്നു.',
     specs: [
       {
         labelEn: 'Common Repairs',
@@ -209,8 +185,8 @@ export const SHUTTER_ITEMS: ShutterItem[] = [
       {
         labelEn: 'Service Speed',
         labelMl: 'സേവന വേഗത',
-        valueEn: 'Same-day visit in Kanhangad area (urgent calls)',
-        valueMl: 'അടിയന്തര ആവശ്യങ്ങൾക്ക് അതേ ദിവസം തന്നെ സേവനം',
+        valueEn: 'Same-day urgent visits in Kanhangad; call for availability elsewhere',
+        valueMl: 'കാഞ്ഞങ്ങാട്ടിൽ അടിയന്തര ആവശ്യങ്ങൾക്ക് അതേ ദിവസം സേവനം; മറ്റു പ്രദേശങ്ങളിൽ ലഭ്യതയ്ക്ക് വിളിക്കാം',
       },
     ],
     whatsappMsgEn:
@@ -303,10 +279,10 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    qEn: 'Which areas near Kanhangad do you visit for fitting and repair?',
-    qMl: 'കാഞ്ഞങ്ങാടിന് അടുത്ത് ഏതൊക്കെ സ്ഥലങ്ങളിലാണ് ഫിറ്റിംഗും റിപ്പയറും ചെയ്യുന്നത്?',
-    aEn: 'Our shop is in Athinhal, Kanhangad. We regularly visit Kanhangad Town, Hosdurg, Mavungal, Nileshwar, Udma, Bekal, Pallikkara, Cherkala, and nearby parts of Kasaragod district for both new installations and repair work.',
-    aMl: 'ഞങ്ങളുടെ കട കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിലാണ്. കാഞ്ഞങ്ങാട് ടൗൺ, ഹോസ്ദുർഗ്, മാവുങ്കാൽ, നീലേശ്വരം, ഉദുമ, ബേക്കൽ, പള്ളിക്കര, ചെർക്കള തുടങ്ങി കാസർഗോഡ് ജില്ലയിലെ സമീപ പ്രദേശങ്ങളിലെല്ലാം പുതിയ ഫിറ്റിംഗിനും റിപ്പയറിനും എത്താറുണ്ട്.',
+    qEn: 'Which areas do you serve for fitting and repair?',
+    qMl: 'ഏതൊക്കെ സ്ഥലങ്ങളിലാണ് ഫിറ്റിംഗും റിപ്പയറും ചെയ്യുന്നത്?',
+    aEn: 'Our shop is in Athinhal, Kanhangad. We serve all around Kerala and South India for new installations and repair work. Call us to confirm a visit to your location.',
+    aMl: 'ഞങ്ങളുടെ കട കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിലാണ്. കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും പുതിയ ഫിറ്റിംഗിനും റിപ്പയറിനും സേവനം ലഭ്യമാണ്. നിങ്ങളുടെ സ്ഥലത്തെ സന്ദർശനം ഉറപ്പാക്കാൻ വിളിക്കാം.',
   },
   {
     qEn: 'Which sheet gauge is best for Kanhangad’s rainy coastal weather?',
@@ -352,19 +328,19 @@ export const COPY = {
     heroEyebrow: 'ATHINHAL, KANHANGAD · SHUTTER SHOP & FITTING',
     heroTitle: 'Strong Rolling Shutters & Fitting Materials',
     heroSubtitle:
-      'Complete supply of rust-resistant GI rolling shutters, spare parts, new fitting, and reliable repair across Kanhangad & Kasaragod — personally overseen by Mujeeb Rahman.',
+      'Complete supply of rust-resistant GI rolling shutters, spare parts, new fitting, and reliable repair across Kerala and South India, personally overseen by Mujeeb Rahman.',
     heroCallCta: 'Call +91 98471 33527',
     heroWaCta: 'WhatsApp for Quote',
     heroWaMessage:
       'Hello Mujeeb Rahman (Steel Garners), I visited your website and need details about rolling shutters / materials.',
     heroCaptionTop: 'GALVANIZED IRON ROLLING SHUTTERS',
-    heroCaptionSub: '18G · 20G · 22G Rust-Resistant Coastal Grade',
+    heroCaptionSub: 'Rust-Resistant Coastal Grade',
     heroFact1Title: 'Free Site Measurement',
     heroFact1Sub: 'Around Kanhangad area',
     heroFact2Title: 'Wholesale & Retail Stock',
     heroFact2Sub: 'Slats, springs, channels & locks',
     heroFact3Title: 'Fast On-Site Repair',
-    heroFact3Sub: 'Springs, locks & jammed tracks',
+    heroFact3Sub: 'Across Kerala & South India',
 
     trust1Title: 'Owner Supervision',
     trust1Sub: 'Deal directly with Mujeeb Rahman',
@@ -389,7 +365,7 @@ export const COPY = {
     materialsEyebrow: 'MATERIALS & SPARE PARTS SHOP',
     materialsTitle: 'Shutter Materials Ready in Stock',
     materialsSubtitle:
-      'Supplying builders, welding workshops, contractors, and shop owners in Athinhal and across Kanhangad. Buy full shutter sets or single spare parts.',
+      'Supplying builders, welding workshops, contractors, and shop owners across Kerala and South India. Buy full shutter sets or single spare parts from our Athinhal shop.',
     tabWarehouse: 'Steel Stock & Channels',
     tabSpares: 'Springs, Locks & Spares',
     bulkTitle: 'Need contractor or bulk order pricing?',
@@ -403,11 +379,11 @@ export const COPY = {
     colAction: 'Enquire',
     inquireBtn: 'Ask Rate',
 
-    ownerEyebrow: 'DIRECT & DEPENDABLE LOCAL SERVICE',
-    ownerTitle: 'Talk Directly to the Owner — No Middlemen',
+    ownerEyebrow: 'DIRECT & DEPENDABLE SERVICE',
+    ownerTitle: 'Talk Directly to the Owner: No Middlemen',
     ownerQuote:
       '“A shop shutter is something you open every morning and trust every night when you lock up and go home. We make sure you get the exact gauge you pay for, properly balanced springs, and solid locks that last through Kanhangad’s heavy monsoons.”',
-    ownerRole: 'Proprietor, Steel Garners — Athinhal, Kanhangad',
+    ownerRole: 'Proprietor, Steel Garners, Athinhal, Kanhangad',
     ownerPoints: [
       'Inspect steel patti thickness & springs before installation',
       'Clear, written total quote covering material and fitting',
@@ -415,7 +391,7 @@ export const COPY = {
       'Dependable local phone support whenever servicing is needed',
     ],
     ownerCallCta: 'Speak to Mujeeb Rahman',
-    processHeading: 'How Ordering Works — 3 Simple Steps',
+    processHeading: 'How Ordering Works: 3 Simple Steps',
     steps: [
       {
         num: '01',
@@ -425,7 +401,7 @@ export const COPY = {
       {
         num: '02',
         title: 'Free Site Measurement',
-        desc: 'We visit your shop, building, or site in the Kanhangad area and confirm the exact total quote.',
+        desc: 'We arrange site visits across Kerala and South India and confirm the exact total quote. Free measurements around Kanhangad.',
       },
       {
         num: '03',
@@ -454,7 +430,7 @@ export const COPY = {
     estSqFt: 'sq. ft.',
     estFeet: 'ft',
     estRateNote:
-      'Steel prices change frequently. Send this summary on WhatsApp for today’s exact rate — final measurement is always checked free at your site.',
+      'Steel prices change frequently. Send this summary on WhatsApp for today’s exact rate. Free site measurement around Kanhangad; call for visits elsewhere in Kerala and South India.',
     estSendWa: 'Send Details on WhatsApp',
     estWideTip:
       'Because this opening is wider or taller than average, heavier 18-gauge steel with a gear handle or electric motor is recommended for safe lifting.',
@@ -465,7 +441,7 @@ export const COPY = {
     contactEyebrow: 'VISIT OR CALL OUR SHOP',
     contactTitle: 'Contact Steel Garners',
     contactSubtitle:
-      'Stop by our shop in Athinhal, Kanhangad, call directly, or leave your phone number and we will call you back.',
+      'Visit our shop in Athinhal, Kanhangad, or call for service all around Kerala and South India. Leave your number and we will call you back.',
     labelOwner: 'Owner / Proprietor',
     labelPhone: 'Phone & WhatsApp',
     copyNumber: 'Copy Number',
@@ -478,13 +454,13 @@ export const COPY = {
     openMaps: 'Open in Google Maps',
 
     formTitle: 'Request a Free Call Back',
-    formSub: 'Fill in your details below — takes less than 30 seconds.',
+    formSub: 'Fill in your details below. It takes less than 30 seconds.',
     fieldName: 'Your Name',
     fieldNamePlaceholder: 'e.g. Rajesh Kumar / Abdul Razak',
     fieldPhone: 'Your Mobile Number',
     fieldPhonePlaceholder: 'e.g. 98471 XXXXX',
     fieldPlace: 'Your Town / Area',
-    fieldPlacePlaceholder: 'e.g. Kanhangad, Mavungal, Nileshwar',
+    fieldPlacePlaceholder: 'e.g. Kanhangad, Kochi, Bengaluru',
     fieldNeed: 'What Do You Need?',
     needs: ['New Rolling Shutter', 'Buy Shutter Materials', 'Shutter Repair', 'Motorized Shutter'],
     fieldNote: 'Approximate Size or Note (Optional)',
@@ -492,7 +468,7 @@ export const COPY = {
     formSubmit: 'Continue to Request Call Back',
     formErrorName: 'Please enter your name.',
     formErrorPhone: 'Please enter a valid 10-digit mobile number.',
-    formErrorPlace: 'Please enter your place or town near Kanhangad.',
+    formErrorPlace: 'Please enter your place or town in Kerala or South India.',
     formSuccessTitle: 'Ready to Send Your Request',
     formSuccessDesc:
       'For the quickest response from Mujeeb Rahman, tap the green button below to send your details straight to his WhatsApp, or press Call Now.',
@@ -500,7 +476,7 @@ export const COPY = {
     formReset: 'Edit Details',
 
     footerNote:
-      'Quality galvanized iron rolling shutters, wholesale & retail shutter materials, motorized units, new installation, and reliable repair in Athinhal, Kanhangad.',
+      'Quality galvanized iron rolling shutters, wholesale & retail shutter materials, motorized units, new installation, and reliable repair. Based in Athinhal, Kanhangad, serving all around Kerala and South India.',
     footerQuickLinks: 'Quick Links',
     footerDirect: 'Direct Contact',
     footerRights: 'All rights reserved.',
@@ -525,19 +501,19 @@ export const COPY = {
     heroEyebrow: 'അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട് · ഷട്ടർ മെറ്റീരിയൽസ് & ഫിറ്റിംഗ്',
     heroTitle: 'ഉറപ്പുള്ള റോളിംഗ് ഷട്ടറുകളും ഫിറ്റിംഗ് മെറ്റീരിയലുകളും',
     heroSubtitle:
-      'തുരുമ്പ് പിടിക്കാത്ത GI റോളിംഗ് ഷട്ടറുകൾ, എല്ലാവിധ സ്പെയർ പാർട്സുകളും, പുതിയ ഫിറ്റിംഗും വേഗത്തിലുള്ള റിപ്പയറും കാഞ്ഞങ്ങാടും കാസർഗോഡും — ഉടമ മുജീബ് റഹ്മാന്റെ നേരിട്ടുള്ള മേൽനോട്ടത്തിൽ.',
+      'തുരുമ്പ് പിടിക്കാത്ത GI റോളിംഗ് ഷട്ടറുകൾ, സ്പെയർ പാർട്സുകൾ, പുതിയ ഫിറ്റിംഗും വേഗത്തിലുള്ള റിപ്പയറും കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും: ഉടമ മുജീബ് റഹ്മാന്റെ നേരിട്ടുള്ള മേൽനോട്ടത്തിൽ.',
     heroCallCta: 'വിളിക്കൂ: +91 98471 33527',
     heroWaCta: 'വാട്സ്ആപ്പ് ചെയ്യാം',
     heroWaMessage:
       'നമസ്കാരം മുജീബ് റഹ്മാൻ (സ്റ്റീൽ ഗാർണേഴ്സ്), റോളിംഗ് ഷട്ടർ / മെറ്റീരിയൽ വിവരങ്ങൾ അറിയാൻ ആഗ്രഹിക്കുന്നു.',
     heroCaptionTop: 'ഗാൽവനൈസ്ഡ് അയൺ റോളിംഗ് ഷട്ടറുകൾ',
-    heroCaptionSub: '18G · 20G · 22G തുരുമ്പ് പിടിക്കാത്ത മികച്ച സ്റ്റീൽ',
+    heroCaptionSub: 'തുരുമ്പ് പിടിക്കാത്ത മികച്ച സ്റ്റീൽ',
     heroFact1Title: 'സൗജന്യ സൈറ്റ് അളവ്',
     heroFact1Sub: 'കാഞ്ഞങ്ങാട് സമീപ പ്രദേശങ്ങളിൽ',
     heroFact2Title: 'മൊത്തവും ചില്ലറയുമായി',
     heroFact2Sub: 'പട്ടി, സ്പ്രിംഗ്, ചാനൽ & ലോക്കുകൾ',
     heroFact3Title: 'വേഗത്തിലുള്ള റിപ്പയർ',
-    heroFact3Sub: 'സ്പ്രിംഗ്, ലോക്ക് & ജാം ആയ ഷട്ടറുകൾ',
+    heroFact3Sub: 'കേരളത്തിലും ദക്ഷിണേന്ത്യയിലും',
 
     trust1Title: 'നേരിട്ടുള്ള മേൽനോട്ടം',
     trust1Sub: 'ഉടമ മുജീബ് റഹ്മാനുമായി നേരിട്ട് സംസാരിക്കാം',
@@ -562,7 +538,7 @@ export const COPY = {
     materialsEyebrow: 'മെറ്റീരിയൽസ് & സ്പെയർ പാർട്സ്',
     materialsTitle: 'ഷട്ടർ മെറ്റീരിയലുകൾ സ്റ്റോക്കുണ്ട്',
     materialsSubtitle:
-      'കോൺട്രാക്ടർമാർക്കും വെൽഡർമാർക്കും കെട്ടിട ഉടമകൾക്കും ആവശ്യമായ എല്ലാ ഷട്ടർ സാമഗ്രികളും അതിഞ്ഞാലിലെ കടയിൽ ലഭ്യമാണ്.',
+      'കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും കോൺട്രാക്ടർമാർക്കും വെൽഡർമാർക്കും കെട്ടിട ഉടമകൾക്കും ഷട്ടർ സാമഗ്രികൾ ലഭ്യമാക്കുന്നു. അതിഞ്ഞാലിലെ കടയിൽ നിന്ന് മുഴുവൻ ഷട്ടർ സെറ്റോ സ്പെയർ പാർട്സോ വാങ്ങാം.',
     tabWarehouse: 'സ്റ്റീൽ പട്ടികളും ചാനലുകളും',
     tabSpares: 'സ്പ്രിംഗ്, ലോക്ക് & പാർട്സുകൾ',
     bulkTitle: 'മൊത്തമായി സാധനങ്ങൾ ആവശ്യമുണ്ടോ?',
@@ -576,11 +552,11 @@ export const COPY = {
     colAction: 'വില അറിയാൻ',
     inquireBtn: 'ചോദിക്കാം',
 
-    ownerEyebrow: 'വിശ്വസ്തമായ പ്രാദേശിക സേവനം',
-    ownerTitle: 'ഇടനിലക്കാരില്ല — ഉടമയുമായി നേരിട്ട് സംസാരിക്കാം',
+    ownerEyebrow: 'വിശ്വസ്തമായ നേരിട്ടുള്ള സേവനം',
+    ownerTitle: 'ഇടനിലക്കാരില്ല: ഉടമയുമായി നേരിട്ട് സംസാരിക്കാം',
     ownerQuote:
       '“എല്ലാ ദിവസവും രാവിലെ തുറക്കുകയും രാത്രി കട പൂട്ടി വിശ്വസിച്ച് വീട്ടിലേക്ക് പോകുകയും ചെയ്യുന്ന സുരക്ഷയാണ് ഒരു ഷട്ടർ. നിങ്ങൾ പണം നൽകുന്ന അതേ ഗേജ് ഷീറ്റും ഉറപ്പുള്ള സ്പ്രിംഗും പൂട്ടും കൃത്യതയോടെ ഘടിപ്പിച്ചു നൽകുകയാണ് ഞങ്ങളുടെ ഉറപ്പ്.”',
-    ownerRole: 'ഉടമ, സ്റ്റീൽ ഗാർണേഴ്സ് — അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട്',
+    ownerRole: 'ഉടമ, സ്റ്റീൽ ഗാർണേഴ്സ്: അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട്',
     ownerPoints: [
       'ഘടിപ്പിക്കുന്നതിന് മുമ്പ് ഷീറ്റിന്റെ കനം നേരിട്ട് ബോധ്യപ്പെടുത്തുന്നു',
       'മെറ്റീരിയലും കൂലിയും ഉൾപ്പെടെ വ്യക്തമായ വില വിവരം',
@@ -588,7 +564,7 @@ export const COPY = {
       'ഭാവിയിൽ ഏത് റിപ്പയറിനും വിളിച്ചാൽ എത്തുന്ന സേവനം',
     ],
     ownerCallCta: 'മുജീബ് റഹ്മാനെ വിളിക്കാം',
-    processHeading: 'ഓർഡർ ചെയ്യുന്നത് വളരെ എളുപ്പമാണ് — 3 ഘട്ടങ്ങൾ',
+    processHeading: 'ഓർഡർ ചെയ്യുന്നത് വളരെ എളുപ്പമാണ്: 3 ഘട്ടങ്ങൾ',
     steps: [
       {
         num: '01',
@@ -598,7 +574,7 @@ export const COPY = {
       {
         num: '02',
         title: 'സൗജന്യ സൈറ്റ് അളവ്',
-        desc: 'കാഞ്ഞങ്ങാട് പരിസരത്തെ നിങ്ങളുടെ സ്ഥലത്ത് വന്ന് കൃത്യമായ അളവെടുത്ത് വില നൽകും.',
+        desc: 'കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും സൈറ്റ് സന്ദർശനം ക്രമീകരിച്ച് കൃത്യമായ വില നൽകും. കാഞ്ഞങ്ങാട് പരിസരത്ത് സൗജന്യ അളവെടുപ്പ്.',
       },
       {
         num: '03',
@@ -627,7 +603,7 @@ export const COPY = {
     estSqFt: 'സ്ക്വ. ഫീറ്റ്',
     estFeet: 'അടി',
     estRateNote:
-      'സ്റ്റീൽ വില ദിവസേന മാറുന്നതിനാൽ ഇന്നത്തെ കൃത്യമായ നിരക്ക് അറിയാൻ ഈ വിവരം വാട്സ്ആപ്പ് ചെയ്യുക. സൈറ്റ് അളവ് സൗജന്യമാണ്.',
+      'സ്റ്റീൽ വില ദിവസേന മാറുന്നതിനാൽ ഇന്നത്തെ കൃത്യമായ നിരക്ക് അറിയാൻ ഈ വിവരം വാട്സ്ആപ്പ് ചെയ്യുക. കാഞ്ഞങ്ങാട് പരിസരത്ത് സൗജന്യ സൈറ്റ് അളവ്; കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും സന്ദർശനത്തിന് വിളിക്കാം.',
     estSendWa: 'വിവരങ്ങൾ വാട്സ്ആപ്പ് ചെയ്യാം',
     estWideTip:
       'വീതിയോ ഉയരമോ കൂടുതലുള്ളതിനാൽ എളുപ്പത്തിനും സുരക്ഷയ്ക്കുമായി 18 ഗേജ് സ്റ്റീലും ഗിയർ അല്ലെങ്കിൽ മോട്ടോർ സംവിധാനവും നല്ലതായിരിക്കും.',
@@ -638,7 +614,7 @@ export const COPY = {
     contactEyebrow: 'കടയിലേക്ക് വരാം അല്ലെങ്കിൽ വിളിക്കാം',
     contactTitle: 'ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ',
     contactSubtitle:
-      'കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിലെ കടയിൽ നേരിട്ട് വരാം, വിളിക്കാം, അല്ലെങ്കിൽ താഴെ നമ്പർ നൽകിയാൽ ഞങ്ങൾ തിരിച്ചു വിളിക്കും.',
+      'കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിലെ കടയിൽ നേരിട്ട് വരാം. കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും സേവനത്തിനായി വിളിക്കാം; നമ്പർ നൽകിയാൽ ഞങ്ങൾ തിരിച്ചു വിളിക്കും.',
     labelOwner: 'ഉടമ',
     labelPhone: 'ഫോൺ & വാട്സ്ആപ്പ്',
     copyNumber: 'നമ്പർ കോപ്പി ചെയ്യുക',
@@ -651,13 +627,13 @@ export const COPY = {
     openMaps: 'ഗൂഗിൾ മാപ്പിൽ കാണുക',
 
     formTitle: 'തിരിച്ചു വിളിക്കാൻ നമ്പർ നൽകാം',
-    formSub: 'താഴെ വിവരങ്ങൾ നൽകുക — വെറും 30 സെക്കൻഡ് മതി.',
+    formSub: 'താഴെ വിവരങ്ങൾ നൽകുക: വെറും 30 സെക്കൻഡ് മതി.',
     fieldName: 'നിങ്ങളുടെ പേര്',
     fieldNamePlaceholder: 'ഉദാ: രാജേഷ് / അബ്ദുൽ റസാഖ്',
     fieldPhone: 'മൊബൈൽ നമ്പർ',
     fieldPhonePlaceholder: 'ഉദാ: 98471 XXXXX',
     fieldPlace: 'സ്ഥലം',
-    fieldPlacePlaceholder: 'ഉദാ: കാഞ്ഞങ്ങാട്, മാവുങ്കാൽ, നീലേശ്വരം',
+    fieldPlacePlaceholder: 'ഉദാ: കാഞ്ഞങ്ങാട്, കൊച്ചി, ബെംഗളൂരു',
     fieldNeed: 'എന്താണ് ആവശ്യം?',
     needs: ['പുതിയ ഷട്ടർ', 'ഷട്ടർ മെറ്റീരിയലുകൾ', 'ഷട്ടർ റിപ്പയർ', 'മോട്ടോറൈസ്ഡ് ഷട്ടർ'],
     fieldNote: 'ഏകദേശ അളവ് / കുറിപ്പ് (നിർബന്ധമില്ല)',
@@ -665,7 +641,7 @@ export const COPY = {
     formSubmit: 'വിവരം തയ്യാറാക്കുക',
     formErrorName: 'ദയവായി നിങ്ങളുടെ പേര് നൽകുക.',
     formErrorPhone: 'ദയവായി ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക.',
-    formErrorPlace: 'ദയവായി നിങ്ങളുടെ സ്ഥലം നൽകുക.',
+    formErrorPlace: 'ദയവായി കേരളത്തിലോ ദക്ഷിണേന്ത്യയിലോ ഉള്ള നിങ്ങളുടെ സ്ഥലം നൽകുക.',
     formSuccessTitle: 'സന്ദേശം അയയ്ക്കാൻ തയ്യാറാണ്',
     formSuccessDesc:
       'വേഗത്തിൽ മറുപടി ലഭിക്കാൻ താഴെയുള്ള പച്ച ബട്ടൺ അമർത്തി വാട്സ്ആപ്പ് വഴി മുജീബ് റഹ്മാന് അയയ്ക്കുക, അല്ലെങ്കിൽ നേരിട്ട് വിളിക്കുക.',
@@ -673,7 +649,7 @@ export const COPY = {
     formReset: 'തിരുത്താൻ',
 
     footerNote:
-      'കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിൽ ഗുണമേന്മയുള്ള GI റോളിംഗ് ഷട്ടറുകൾ, മൊത്ത-ചില്ലറ മെറ്റീരിയലുകൾ, മോട്ടോറൈസ്ഡ് ഷട്ടറുകൾ, പുതിയ ഫിറ്റിംഗ്, റിപ്പയർ സേവനങ്ങൾ.',
+      'കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിൽ നിന്ന് കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും ഗുണമേന്മയുള്ള GI റോളിംഗ് ഷട്ടറുകൾ, മൊത്ത-ചില്ലറ മെറ്റീരിയലുകൾ, മോട്ടോറൈസ്ഡ് ഷട്ടറുകൾ, പുതിയ ഫിറ്റിംഗ്, റിപ്പയർ സേവനങ്ങൾ.',
     footerQuickLinks: 'പ്രധാന ഭാഗങ്ങൾ',
     footerDirect: 'നേരിട്ട് ബന്ധപ്പെടാൻ',
     footerRights: 'എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.',

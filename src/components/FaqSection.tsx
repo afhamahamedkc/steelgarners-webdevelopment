@@ -49,13 +49,17 @@ export function FaqSection({ lang }: FaqSectionProps) {
                     {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
                   </span>
                 </button>
-                {isOpen && (
-                  <div id={panelId} className="pb-5 pr-2 sm:pr-12">
-                    <p className="text-[16px] sm:text-[17px] text-ink-muted leading-[1.7]">
+                <div
+                  id={panelId}
+                  aria-hidden={!isOpen}
+                  className={`grid motion-safe:transition-[grid-template-rows] duration-200 ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="pb-5 pr-2 sm:pr-12 text-[16px] sm:text-[17px] text-ink-muted leading-[1.7]">
                       {lang === 'ml' ? item.aMl : item.aEn}
                     </p>
                   </div>
-                )}
+                </div>
               </div>
             );
           })}

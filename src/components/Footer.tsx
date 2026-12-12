@@ -74,10 +74,15 @@ export function Footer({ lang }: FooterProps) {
                 <Phone className="w-5 h-5 text-[#F28C5E] shrink-0" aria-hidden="true" />
                 <span>{BUSINESS.phoneDisplay}</span>
               </a>
-              <p className="flex items-start gap-2 text-white/80 leading-snug">
+              <a
+                href={BUSINESS.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2 text-white/80 hover:text-white hover:underline leading-snug"
+              >
                 <MapPin className="w-5 h-5 text-[#F28C5E] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{lang === 'ml' ? BUSINESS.addressFullMl : BUSINESS.addressFullEn}</span>
-              </p>
+              </a>
               <a
                 href={buildWhatsAppUrl(t.heroWaMessage)}
                 target="_blank"
