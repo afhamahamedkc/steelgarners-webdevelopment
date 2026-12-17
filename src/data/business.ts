@@ -1,3 +1,5 @@
+import type { ImageName } from './images';
+
 export type Lang = 'en' | 'ml';
 
 export const BUSINESS = {
@@ -8,9 +10,9 @@ export const BUSINESS = {
   phoneShort: '98471 33527',
   telHref: 'tel:+919847133527',
   locality: 'Athinhal, Kanhangad',
-  addressFullEn: 'Steel Garners, Kasaragod – Kannur Road, Ahingal, Kanhangad, Kerala 671316',
+  addressFullEn: 'Steel Garners, Kasaragod – Kannur Road, Athinhal, Kanhangad, Kerala 671316',
   addressFullMl: 'സ്റ്റീൽ ഗാർണേഴ്സ്, കാസർഗോഡ് – കണ്ണൂർ റോഡ്, അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട്, കേരളം 671316',
-  mapsUrl: 'https://maps.app.goo.gl/AU1E6gtMLis1R2Mz6',
+  mapsUrl: 'https://share.google/zUpUt5het7r5GYymv',
   mapsEmbedUrl: 'https://www.google.com/maps?cid=7892148060313300742&output=embed&z=15',
   serviceAreasEn: ['All around Kerala and South India'],
   serviceAreasMl: ['കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും'],
@@ -20,12 +22,14 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${BUSINESS.phoneRaw}?text=${encodeURIComponent(message)}`;
 }
 
-export type ShutterCategory = 'all' | 'shop' | 'heavy' | 'service';
+export type ShutterCategory = 'all' | 'shop' | 'heavy' | 'materials';
+
+export const THICKNESS_OPTIONS = ['18G', '19G', '20G', '21G', '22G'] as const;
 
 export interface ShutterItem {
   id: string;
   category: Exclude<ShutterCategory, 'all'>;
-  image: string;
+  image: ImageName;
   imageAltEn: string;
   imageAltMl: string;
   tagEn: string;
@@ -47,7 +51,7 @@ export const SHUTTER_ITEMS: ShutterItem[] = [
   {
     id: 'gi-rolling',
     category: 'shop',
-    image: './images/hero-shutter.jpg',
+    image: 'hero-shutter',
     imageAltEn: 'Galvanized iron rolling shutters installed on a commercial shopfront in Kanhangad',
     imageAltMl: 'കടമുറികളിൽ ഘടിപ്പിച്ച ഗാൽവനൈസ്ഡ് അയൺ റോളിംഗ് ഷട്ടറുകൾ',
     tagEn: 'MOST POPULAR FOR SHOPS',
@@ -62,8 +66,8 @@ export const SHUTTER_ITEMS: ShutterItem[] = [
       {
         labelEn: 'Sheet Thickness',
         labelMl: 'ഷീറ്റ് കനം (ഗേജ്)',
-        valueEn: '18G, 20G & 22G Rust-Resistant GI',
-        valueMl: '18G, 20G, 22G തുരുമ്പ് പിടിക്കാത്ത GI ഷീറ്റ്',
+        valueEn: '18G, 19G, 20G, 21G & 22G Rust-Resistant GI',
+        valueMl: '18G, 19G, 20G, 21G, 22G തുരുമ്പ് പിടിക്കാത്ത GI ഷീറ്റ്',
       },
       {
         labelEn: 'Operation',
@@ -79,12 +83,12 @@ export const SHUTTER_ITEMS: ShutterItem[] = [
       },
     ],
     whatsappMsgEn:
-      'Hello Mujeeb Rahman (Steel Garners), I would like to know the rate for a GI Rolling Shutter.',
+      'Hello Steel Garners, I would like to know the rate for a GI Rolling Shutter.',
   },
   {
     id: 'motorized',
     category: 'heavy',
-    image: './images/motorized-shutter.jpg',
+    image: 'motorized-shutter',
     imageAltEn: 'Dark powder-coated motorized rolling shutter half open with wall switch box',
     imageAltMl: 'മോട്ടോർ ഘടിപ്പിച്ച ഹെവി-ഡ്യൂട്ടി റോളിംഗ് ഷട്ടർ',
     tagEn: 'WIDE OPENINGS & SHOWROOMS',
@@ -116,12 +120,12 @@ export const SHUTTER_ITEMS: ShutterItem[] = [
       },
     ],
     whatsappMsgEn:
-      'Hello Mujeeb Rahman (Steel Garners), I am interested in a Motorized Rolling Shutter. Please share details.',
+      'Hello Steel Garners, I am interested in a Motorized Rolling Shutter. Please share details.',
   },
   {
     id: 'grill-perforated',
     category: 'shop',
-    image: './images/perforated-grill-shutter.jpg',
+    image: 'perforated-grill-shutter',
     imageAltEn: 'See-through steel rolling grill shutter fitted on a clean retail storefront',
     imageAltMl: 'ഉള്ളിലേക്ക് കാണാവുന്ന റോളിംഗ് ഗ്രിൽ ഷട്ടർ',
     tagEn: 'SECURITY WITH VISIBILITY',
@@ -153,44 +157,44 @@ export const SHUTTER_ITEMS: ShutterItem[] = [
       },
     ],
     whatsappMsgEn:
-      'Hello Mujeeb Rahman (Steel Garners), I would like details and rate for a Rolling Grill / Perforated Shutter.',
+      'Hello Steel Garners, I would like details and rate for a Rolling Grill / Perforated Shutter.',
   },
   {
-    id: 'fitting-repair',
-    category: 'service',
-    image: './images/repair-service.jpg',
-    imageAltEn: 'Two technicians fastening the bottom lock plate on a galvanized rolling shutter',
-    imageAltMl: 'റോളിംഗ് ഷട്ടറിന്റെ ലോക്കും ചാനലും പരിശോധിക്കുന്ന സാങ്കേതിക വിദഗ്ധർ',
-    tagEn: 'NEW FITTING & FAST REPAIR',
-    tagMl: 'പുതിയ ഫിറ്റിംഗും വേഗത്തിലുള്ള റിപ്പയറും',
-    titleEn: 'Complete Fitting & On-Site Repair',
-    titleMl: 'ഷട്ടർ ഫിറ്റിംഗും സൈറ്റ് റിപ്പയറും',
+    id: 'shutter-materials',
+    category: 'materials',
+    image: 'shutter-spares',
+    imageAltEn: 'All rolling shutter materials and spare parts including coiled springs, locks, bearings, brackets and slats',
+    imageAltMl: 'റോളിംഗ് ഷട്ടറിന്റെ എല്ലാ മെറ്റീരിയലുകളും സ്പെയർ പാർട്സുകളും: സ്പ്രിംഗുകൾ, ലോക്കുകൾ, ബെയറിംഗുകൾ, ബ്രാക്കറ്റുകൾ, പട്ടികൾ',
+    tagEn: 'ALL SHUTTER MATERIALS & SPARES',
+    tagMl: 'എല്ലാ ഷട്ടർ മെറ്റീരിയലുകളും സ്പെയറുകളും',
+    titleEn: 'All Shutter Materials & Spare Parts',
+    titleMl: 'എല്ലാ ഷട്ടർ മെറ്റീരിയലുകളും സ്പെയർ പാർട്സുകളും',
     descEn:
-      'Stuck, noisy, crooked, or heavy-to-lift shutter? Our team inspects and fixes existing shutters across Kerala and South India.',
+      'Slats, guide channels, springs, locks, bearings, brackets, pipes, hood covers, gear boxes and motors. Available wholesale and retail in every thickness: 18G, 19G, 20G, 21G and 22G.',
     descMl:
-      'പഴയ ഷട്ടർ ഉയർത്താൻ ഭാരം കൂടുക, കുടുങ്ങിപ്പോകുക, സ്പ്രിംഗ് പൊട്ടുക, ലോക്ക് കേടാകുക തുടങ്ങിയ ഏത് പ്രശ്നവും കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും വന്ന് ശരിയാക്കി നൽകുന്നു.',
+      'സ്ലാറ്റുകൾ, ഗൈഡ് ചാനലുകൾ, സ്പ്രിംഗുകൾ, ലോക്കുകൾ, ബെയറിംഗുകൾ, ബ്രാക്കറ്റുകൾ, പൈപ്പുകൾ, ഹുഡ് കവറുകൾ, ഗിയർ ബോക്സുകൾ, മോട്ടോറുകൾ. എല്ലാ കനത്തിലും 18G, 19G, 20G, 21G, 22G മൊത്തവും ചില്ലറയും ലഭ്യം.',
     specs: [
       {
-        labelEn: 'Common Repairs',
-        labelMl: 'പ്രധാന സേവനങ്ങൾ',
-        valueEn: 'Broken spring change, lock change & greasing',
-        valueMl: 'സ്പ്രിംഗ് മാറ്റൽ, ലോക്ക് മാറ്റൽ, ഗ്രീസിംഗ്, അലൈൻമെന്റ്',
+        labelEn: 'Sheet Thickness',
+        labelMl: 'ഷീറ്റ് കനം (ഗേജ്)',
+        valueEn: '18G, 19G, 20G, 21G & 22G',
+        valueMl: '18G, 19G, 20G, 21G, 22G',
       },
       {
-        labelEn: 'Sheet Patching',
-        labelMl: 'ഷീറ്റ് മാറ്റൽ',
-        valueEn: 'Replace rusted bottom slats or bent channels',
-        valueMl: 'തുരുമ്പിച്ച അടിഭാഗത്തെ പട്ടികളും ചാനലും മാറ്റൽ',
+        labelEn: 'Full Range',
+        labelMl: 'ലഭ്യമായ എല്ലാം',
+        valueEn: 'Slats, channels, springs, locks, bearings, brackets, pipes, hood covers, gears & motors',
+        valueMl: 'പട്ടികൾ, ചാനലുകൾ, സ്പ്രിംഗുകൾ, ലോക്കുകൾ, ബെയറിംഗുകൾ, ബ്രാക്കറ്റുകൾ, പൈപ്പുകൾ, ഹുഡ് കവറുകൾ, ഗിയറുകൾ, മോട്ടോറുകൾ',
       },
       {
-        labelEn: 'Service Speed',
-        labelMl: 'സേവന വേഗത',
-        valueEn: 'Same-day urgent visits in Kanhangad; call for availability elsewhere',
-        valueMl: 'കാഞ്ഞങ്ങാട്ടിൽ അടിയന്തര ആവശ്യങ്ങൾക്ക് അതേ ദിവസം സേവനം; മറ്റു പ്രദേശങ്ങളിൽ ലഭ്യതയ്ക്ക് വിളിക്കാം',
+        labelEn: 'Buy As',
+        labelMl: 'വാങ്ങാനുള്ള രീതി',
+        valueEn: 'Single spare part or complete shutter set',
+        valueMl: 'ഒരു സ്പെയർ പാർട്ട് മാത്രമോ മുഴുവൻ ഷട്ടർ സെറ്റോ',
       },
     ],
     whatsappMsgEn:
-      'Hello Mujeeb Rahman (Steel Garners), I need shutter fitting / repair service at my location.',
+      'Hello Steel Garners, I would like details and rates for all shutter materials and spare parts.',
   },
 ];
 
@@ -207,8 +211,8 @@ export const MATERIAL_ITEMS: MaterialItem[] = [
   {
     nameEn: 'GI & MS Shutter Patti (Slats)',
     nameMl: 'GI & MS ഷട്ടർ പട്ടി (സ്ലാറ്റുകൾ)',
-    specEn: '18G, 20G & 22G · 3-inch / 4-inch',
-    specMl: '18G, 20G, 22G · 3 ഇഞ്ച് / 4 ഇഞ്ച്',
+    specEn: '18G, 19G, 20G, 21G & 22G · 3-inch / 4-inch',
+    specMl: '18G, 19G, 20G, 21G, 22G · 3 ഇഞ്ച് / 4 ഇഞ്ച്',
     useEn: 'Cut-to-length corrugated and flat rolling slats',
     useMl: 'ആവശ്യമായ നീളത്തിൽ മുറിച്ച് നൽകുന്ന ഷട്ടർ പട്ടികൾ',
   },
@@ -279,28 +283,28 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    qEn: 'Which areas do you serve for fitting and repair?',
-    qMl: 'ഏതൊക്കെ സ്ഥലങ്ങളിലാണ് ഫിറ്റിംഗും റിപ്പയറും ചെയ്യുന്നത്?',
-    aEn: 'Our shop is in Athinhal, Kanhangad. We serve all around Kerala and South India for new installations and repair work. Call us to confirm a visit to your location.',
-    aMl: 'ഞങ്ങളുടെ കട കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിലാണ്. കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും പുതിയ ഫിറ്റിംഗിനും റിപ്പയറിനും സേവനം ലഭ്യമാണ്. നിങ്ങളുടെ സ്ഥലത്തെ സന്ദർശനം ഉറപ്പാക്കാൻ വിളിക്കാം.',
+    qEn: 'Which areas do you deliver to?',
+    qMl: 'ഏതൊക്കെ സ്ഥലങ്ങളിലേക്കാണ് ഡെലിവറി ചെയ്യുന്നത്?',
+    aEn: 'Our shop is in Athinhal, Kanhangad. We deliver rolling shutters, shutter materials and spare parts across all around Kerala and South India. Call us to confirm delivery to your location.',
+    aMl: 'ഞങ്ങളുടെ കട കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിലാണ്. കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും റോളിംഗ് ഷട്ടറുകളും ഷട്ടർ മെറ്റീരിയലുകളും സ്പെയർ പാർട്സുകളും ഡെലിവറി ചെയ്യുന്നു. നിങ്ങളുടെ സ്ഥലത്തേക്ക് ഡെലിവറി ഉറപ്പാക്കാൻ വിളിക്കാം.',
   },
   {
-    qEn: 'Which sheet gauge is best for Kanhangad’s rainy coastal weather?',
-    qMl: 'കാഞ്ഞങ്ങാട്ടെ മഴയ്ക്കും കാറ്റിനും ഏത് ഗേജ് ഷട്ടറാണ് ഏറ്റവും നല്ലത്?',
-    aEn: 'For a standard single shop (around 7 to 10 ft wide), 20-gauge Galvanized Iron (GI) offers strong life and smooth daily lifting. For wider shopfronts, main-road showrooms, or godowns, we recommend thicker 18-gauge GI with a weatherproof hood box.',
-    aMl: 'സാധാരണ കടമുറികൾക്ക് (7 മുതൽ 10 അടി വരെ വീതി) 20 ഗേജ് GI ഷീറ്റാണ് മികച്ചതും ഉയർത്താൻ എളുപ്പമുള്ളതും. വീതി കൂടിയ ഷോറൂമുകൾക്കും ഗോഡൗണുകൾക്കും കൂടുതൽ ഉറപ്പിനായി 18 ഗേജ് GI ഷീറ്റും മുകളിൽ ഹുഡ് കവറും നിർദ്ദേശിക്കുന്നു.',
+    qEn: 'Which sheet gauge is best for heavy rain and coastal weather?',
+    qMl: 'കനത്ത മഴയ്ക്കും തീരദേശ കാലാവസ്ഥയ്ക്കും ഏത് ഷീറ്റ് ഗേജാണ് നല്ലത്?',
+    aEn: 'For a standard single shop (around 7 to 10 ft wide), 20-gauge galvanized iron (GI) offers strong life and smooth daily lifting. For wider shopfronts, main-road showrooms or godowns, we recommend thicker 18-gauge GI with a weatherproof hood box. We supply every thickness: 18G, 19G, 20G, 21G and 22G.',
+    aMl: 'സാധാരണ കടമുറികൾക്ക് (7 മുതൽ 10 അടി വരെ വീതി) 20 ഗേജ് ഗാൽവനൈസ്ഡ് അയൺ (GI) ഷീറ്റാണ് മികച്ചതും ഉയർത്താൻ എളുപ്പമുള്ളതും. വീതി കൂടിയ ഷോറൂമുകൾക്കും ഗോഡൗണുകൾക്കും കൂടുതൽ ഉറപ്പിനായി 18 ഗേജ് GI ഷീറ്റും മുകളിൽ ഹുഡ് കവറും നിർദ്ദേശിക്കുന്നു. 18G, 19G, 20G, 21G, 22G എന്നിങ്ങനെ എല്ലാ കനവും ഞങ്ങൾ നൽകുന്നു.',
   },
   {
     qEn: 'Can I buy only shutter materials or spare parts without fitting?',
     qMl: 'ഫിറ്റിംഗ് ഇല്ലാതെ ഷട്ടർ മെറ്റീരിയലുകളോ സ്പെയർ പാർട്സോ മാത്രമായി വാങ്ങാനാകുമോ?',
-    aEn: 'Yes. Contractors, welders, building owners, and local workshops can purchase individual GI/MS patti slats, guide channels, springs, locks, brackets, pipes, and motors directly from our Athinhal shop in wholesale or retail quantities.',
-    aMl: 'തീർച്ചയായും. കോൺട്രാക്ടർമാർക്കും വെൽഡർമാർക്കും വീട്ടുടമകൾക്കും കടയുടമകൾക്കും ഷട്ടർ പട്ടികൾ, ചാനലുകൾ, സ്പ്രിംഗുകൾ, ലോക്കുകൾ, മോട്ടോറുകൾ എന്നിവ മൊത്തമായും ചില്ലറയായും അതിഞ്ഞാലിലെ കടയിൽ നിന്ന് നേരിട്ട് വാങ്ങാം.',
+    aEn: 'Yes. Contractors, welders, building owners and local workshops can purchase individual GI/MS patti slats, guide channels, springs, locks, brackets, pipes and motors directly from our Athinhal shop in wholesale or retail quantities.',
+    aMl: 'തീർച്ചയായും. കോൺട്രാക്ടർമാർക്കും വെൽഡർമാർക്കും വീട്ടുടമകൾക്കും കടയുടമകൾക്കും ഷട്ടർ പട്ടികൾ, ചാനലുകൾ, സ്പ്രിംഗുകൾ, ലോക്കുകൾ, ബ്രാക്കറ്റുകൾ, പൈപ്പുകൾ, മോട്ടോറുകൾ എന്നിവ മൊത്തമായും ചില്ലറയായും അതിഞ്ഞാലിലെ കടയിൽ നിന്ന് നേരിട്ട് വാങ്ങാം.',
   },
   {
-    qEn: 'My existing shutter feels very heavy or got jammed. Do I need a new one?',
-    qMl: 'പഴയ ഷട്ടർ ഉയർത്താൻ നല്ല ഭാരമുണ്ട് അല്ലെങ്കിൽ കുടുങ്ങിപ്പോയി. പുതിയത് വെക്കേണ്ടതുണ്ടോ?',
-    aEn: 'In most cases, no. Heavy lifting or jamming usually happens due to a broken tension spring, dry guide channel, worn bearing, or a couple of bent bottom slats. We check it on site and repair only what is actually needed.',
-    aMl: 'മിക്കവാറും പുതിയത് വെക്കേണ്ട ആവശ്യമില്ല. സ്പ്രിംഗ് പൊട്ടിയതോ ചാനലിൽ ഗ്രീസ് കുറഞ്ഞതോ ഒന്നോ രണ്ടോ പട്ടി വളഞ്ഞതോ ആകാം കാരണം. ഞങ്ങൾ നേരിട്ട് വന്ന് പരിശോധിച്ച് ആവശ്യമായ റിപ്പയർ മാത്രം ചെയ്തു തരും.',
+    qEn: 'Do you supply every shutter sheet thickness?',
+    qMl: 'എല്ലാ ഷട്ടർ ഷീറ്റ് കനങ്ങളും ലഭ്യമാണോ?',
+    aEn: 'Yes. We supply every thickness: 18G, 19G, 20G, 21G and 22G. Tell us your opening size and how often the shutter is used, and we will help you choose the right gauge for strength and daily handling.',
+    aMl: 'അതെ. 18G, 19G, 20G, 21G, 22G എന്നിങ്ങനെ എല്ലാ കനവും ലഭ്യമാണ്. നിങ്ങളുടെ ഓപ്പണിംഗിന്റെ അളവും ഷട്ടർ ഉപയോഗിക്കുന്ന രീതിയും അറിയിച്ചാൽ ശക്തിക്കും ദിവസേനയുള്ള ഉപയോഗത്തിനും അനുയോജ്യമായ ഗേജ് തിരഞ്ഞെടുക്കാൻ സഹായിക്കും.',
   },
   {
     qEn: 'What happens to a motorized shutter if there is a power cut?',
@@ -312,8 +316,9 @@ export const FAQ_ITEMS: FaqItem[] = [
 
 export const COPY = {
   en: {
-    topHours: 'Mon – Sat: 8:30 AM – 7:00 PM',
-    topSubHours: 'Sunday: Urgent Repair Calls',
+    topHours: 'Mon – Sat: 9:00 AM – 6:00 PM',
+    topSubHours: 'Sunday: Closed',
+    tagline: 'Strength you can trust. Security you can count on.',
     langSwitch: 'മലയാളം',
     langAria: 'Switch website language to Malayalam',
     brandSub: 'Athinhal, Kanhangad',
@@ -328,22 +333,22 @@ export const COPY = {
     heroEyebrow: 'ATHINHAL, KANHANGAD · SHUTTER SHOP & FITTING',
     heroTitle: 'Strong Rolling Shutters & Fitting Materials',
     heroSubtitle:
-      'Complete supply of rust-resistant GI rolling shutters, spare parts, new fitting, and reliable repair across Kerala and South India, personally overseen by Mujeeb Rahman.',
+      'Complete supply of rust-resistant GI rolling shutters, all shutter materials and spare parts, plus expert new fitting. Strength and security, delivered across Kerala and South India.',
     heroCallCta: 'Call +91 98471 33527',
     heroWaCta: 'WhatsApp for Quote',
     heroWaMessage:
-      'Hello Mujeeb Rahman (Steel Garners), I visited your website and need details about rolling shutters / materials.',
+      'Hello Steel Garners, I visited your website and need details about rolling shutters and materials.',
     heroCaptionTop: 'GALVANIZED IRON ROLLING SHUTTERS',
     heroCaptionSub: 'Rust-Resistant Coastal Grade',
-    heroFact1Title: 'Free Site Measurement',
-    heroFact1Sub: 'Around Kanhangad area',
+    heroFact1Title: 'All Thicknesses in Stock',
+    heroFact1Sub: '18G, 19G, 20G, 21G & 22G',
     heroFact2Title: 'Wholesale & Retail Stock',
     heroFact2Sub: 'Slats, springs, channels & locks',
-    heroFact3Title: 'Fast On-Site Repair',
+    heroFact3Title: 'Fast On Delivery',
     heroFact3Sub: 'Across Kerala & South India',
 
     trust1Title: 'Owner Supervision',
-    trust1Sub: 'Deal directly with Mujeeb Rahman',
+    trust1Sub: 'Deal directly with the owner',
     trust2Title: 'Made for Kerala Rain',
     trust2Sub: 'Rust-resistant coastal-grade GI steel',
     trust3Title: 'Honest Sheet Gauge',
@@ -352,61 +357,62 @@ export const COPY = {
     trust4Sub: 'Everything under one shop in Athinhal',
 
     shuttersEyebrow: 'WHAT WE SUPPLY & FIT',
-    shuttersTitle: 'Shutters & Services',
+    shuttersTitle: 'Shutters, Materials & Fitting',
     shuttersSubtitle:
       'Clear, practical options for shops, godowns, showrooms, and homes. Tap WhatsApp on any shutter to ask today’s rate.',
-    filterAll: 'All Services',
+    filterAll: 'All Products',
     filterShop: 'Shop & Retail',
     filterHeavy: 'Godown & Wide',
-    filterService: 'Fitting & Repair',
+    filterMaterials: 'Materials & Spares',
     askRateWa: 'Ask Rate on WhatsApp',
     callShop: 'Call Shop',
 
     materialsEyebrow: 'MATERIALS & SPARE PARTS SHOP',
-    materialsTitle: 'Shutter Materials Ready in Stock',
+    materialsTitle: 'All Shutter Materials in Stock',
     materialsSubtitle:
       'Supplying builders, welding workshops, contractors, and shop owners across Kerala and South India. Buy full shutter sets or single spare parts from our Athinhal shop.',
     tabWarehouse: 'Steel Stock & Channels',
+    thicknessLabel: 'Every thickness available:',
     tabSpares: 'Springs, Locks & Spares',
     bulkTitle: 'Need contractor or bulk order pricing?',
     bulkDesc:
       'Send your cutting list on WhatsApp or call directly. We arrange neat bundles ready for pickup or site delivery.',
     bulkCta: 'Send Material List on WhatsApp',
     bulkWaMsg:
-      'Hello Mujeeb Rahman (Steel Garners), I want to check rates and stock for rolling shutter materials.',
+      'Hello Steel Garners, I want to check rates and stock for all rolling shutter materials.',
     colItem: 'Material / Spare Part',
     colSpec: 'Available Grade / Size',
     colAction: 'Enquire',
     inquireBtn: 'Ask Rate',
 
-    ownerEyebrow: 'DIRECT & DEPENDABLE SERVICE',
+    ownerEyebrow: 'DIRECT & DEPENDABLE',
     ownerTitle: 'Talk Directly to the Owner: No Middlemen',
     ownerQuote:
       '“A shop shutter is something you open every morning and trust every night when you lock up and go home. We make sure you get the exact gauge you pay for, properly balanced springs, and solid locks that last through Kanhangad’s heavy monsoons.”',
-    ownerRole: 'Proprietor, Steel Garners, Athinhal, Kanhangad',
+    ownerRole: 'Owner, Steel Garners · Athinhal, Kanhangad',
     ownerPoints: [
       'Inspect steel patti thickness & springs before installation',
       'Clear, written total quote covering material and fitting',
       'Proper plumb alignment so the shutter runs light and quiet',
-      'Dependable local phone support whenever servicing is needed',
+      'Dependable phone support for delivery and fitting guidance',
     ],
-    ownerCallCta: 'Speak to Mujeeb Rahman',
+    ownerCallCta: 'Speak to the Owner',
     processHeading: 'How Ordering Works: 3 Simple Steps',
     steps: [
       {
         num: '01',
         title: 'Call or WhatsApp Us',
-        desc: 'Tell us your rough opening size, needed materials, or repair issue on +91 98471 33527.',
+        desc: 'Tell us your opening size, the materials you need, or your delivery location on +91 98471 33527.',
       },
       {
         num: '02',
-        title: 'Free Site Measurement',
-        desc: 'We arrange site visits across Kerala and South India and confirm the exact total quote. Free measurements around Kanhangad.',
+        title: 'Confirm Your Order & Quote',
+        desc: 'We confirm the exact total quote, sheet thickness and delivery schedule before dispatch.',
       },
       {
         num: '03',
-        title: 'Supply & Clean Fitting',
-        desc: 'Right-gauge shutters delivered and fitted properly with full lock, grease, and balance check.',
+        title: 'Fast Delivery & Clean Fitting',
+        desc: 'Right-gauge shutters and materials are delivered on time and fitted properly with full lock, grease and balance check.',
       },
     ],
 
@@ -430,7 +436,7 @@ export const COPY = {
     estSqFt: 'sq. ft.',
     estFeet: 'ft',
     estRateNote:
-      'Steel prices change frequently. Send this summary on WhatsApp for today’s exact rate. Free site measurement around Kanhangad; call for visits elsewhere in Kerala and South India.',
+      'Steel prices change frequently. Send this summary on WhatsApp for today’s exact rate. Every thickness is available: 18G, 19G, 20G, 21G and 22G. We confirm thickness, delivery time and total cost before dispatch.',
     estSendWa: 'Send Details on WhatsApp',
     estWideTip:
       'Because this opening is wider or taller than average, heavier 18-gauge steel with a gear handle or electric motor is recommended for safe lifting.',
@@ -441,15 +447,16 @@ export const COPY = {
     contactEyebrow: 'VISIT OR CALL OUR SHOP',
     contactTitle: 'Contact Steel Garners',
     contactSubtitle:
-      'Visit our shop in Athinhal, Kanhangad, or call for service all around Kerala and South India. Leave your number and we will call you back.',
+      'Visit our shop in Athinhal, Kanhangad. We deliver shutters and all shutter materials across Kerala and South India; leave your number and we will call you back.',
+    ownerDisplay: 'Owner',
     labelOwner: 'Owner / Proprietor',
     labelPhone: 'Phone & WhatsApp',
     copyNumber: 'Copy Number',
     copiedNumber: 'Copied!',
     labelAddress: 'Shop Location',
     labelHours: 'Working Hours',
-    hoursDetail: 'Monday – Saturday: 8:30 AM – 7:00 PM',
-    hoursSunday: 'Sunday: Emergency repair calls only',
+    hoursDetail: 'Monday – Saturday: 9:00 AM – 6:00 PM',
+    hoursSunday: 'Sunday: Closed',
     labelAreas: 'Areas We Serve',
     openMaps: 'Open in Google Maps',
 
@@ -462,7 +469,7 @@ export const COPY = {
     fieldPlace: 'Your Town / Area',
     fieldPlacePlaceholder: 'e.g. Kanhangad, Kochi, Bengaluru',
     fieldNeed: 'What Do You Need?',
-    needs: ['New Rolling Shutter', 'Buy Shutter Materials', 'Shutter Repair', 'Motorized Shutter'],
+    needs: ['New Rolling Shutter', 'Buy Shutter Materials', 'Shutter Fitting & Installation', 'Motorized Shutter'],
     fieldNote: 'Approximate Size or Note (Optional)',
     fieldNotePlaceholder: 'e.g. 2 shop shutters, roughly 10 × 8 ft',
     formSubmit: 'Continue to Request Call Back',
@@ -471,12 +478,12 @@ export const COPY = {
     formErrorPlace: 'Please enter your place or town in Kerala or South India.',
     formSuccessTitle: 'Ready to Send Your Request',
     formSuccessDesc:
-      'For the quickest response from Mujeeb Rahman, tap the green button below to send your details straight to his WhatsApp, or press Call Now.',
+      'For the quickest response, tap the green button below to send your details straight to our WhatsApp, or press Call Now.',
     formSendNowWa: 'Send Now on WhatsApp',
     formReset: 'Edit Details',
 
     footerNote:
-      'Quality galvanized iron rolling shutters, wholesale & retail shutter materials, motorized units, new installation, and reliable repair. Based in Athinhal, Kanhangad, serving all around Kerala and South India.',
+      'Quality galvanized iron rolling shutters in every thickness 18G–22G, all shutter materials and spare parts, motorized shutters and new fitting. Based in Athinhal, Kanhangad, delivering across Kerala and South India.',
     footerQuickLinks: 'Quick Links',
     footerDirect: 'Direct Contact',
     footerRights: 'All rights reserved.',
@@ -485,8 +492,9 @@ export const COPY = {
     mobileWa: 'WhatsApp',
   },
   ml: {
-    topHours: 'തിങ്കൾ – ശനി: രാവിലെ 8:30 – വൈകിട്ട് 7:00',
-    topSubHours: 'ഞായർ: അടിയന്തര റിപ്പയർ കോളുകൾ മാത്രം',
+    topHours: 'തിങ്കൾ – ശനി: രാവിലെ 9:00 – വൈകിട്ട് 6:00',
+    topSubHours: 'ഞായർ: അവധി',
+    tagline: 'വിശ്വസിക്കാവുന്ന ശക്തി. ഉറപ്പുള്ള സുരക്ഷ.',
     langSwitch: 'English',
     langAria: 'Switch website language to English',
     brandSub: 'അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട്',
@@ -501,22 +509,22 @@ export const COPY = {
     heroEyebrow: 'അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട് · ഷട്ടർ മെറ്റീരിയൽസ് & ഫിറ്റിംഗ്',
     heroTitle: 'ഉറപ്പുള്ള റോളിംഗ് ഷട്ടറുകളും ഫിറ്റിംഗ് മെറ്റീരിയലുകളും',
     heroSubtitle:
-      'തുരുമ്പ് പിടിക്കാത്ത GI റോളിംഗ് ഷട്ടറുകൾ, സ്പെയർ പാർട്സുകൾ, പുതിയ ഫിറ്റിംഗും വേഗത്തിലുള്ള റിപ്പയറും കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും: ഉടമ മുജീബ് റഹ്മാന്റെ നേരിട്ടുള്ള മേൽനോട്ടത്തിൽ.',
+      'തുരുമ്പ് പിടിക്കാത്ത GI റോളിംഗ് ഷട്ടറുകൾ, എല്ലാ ഷട്ടർ മെറ്റീരിയലുകളും സ്പെയർ പാർട്സുകളും, പുതിയ ഫിറ്റിംഗും — കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും വേഗത്തിൽ ഡെലിവറി. ശക്തിയും സുരക്ഷയും ഉറപ്പ്.',
     heroCallCta: 'വിളിക്കൂ: +91 98471 33527',
     heroWaCta: 'വാട്സ്ആപ്പ് ചെയ്യാം',
     heroWaMessage:
-      'നമസ്കാരം മുജീബ് റഹ്മാൻ (സ്റ്റീൽ ഗാർണേഴ്സ്), റോളിംഗ് ഷട്ടർ / മെറ്റീരിയൽ വിവരങ്ങൾ അറിയാൻ ആഗ്രഹിക്കുന്നു.',
+      'നമസ്കാരം (സ്റ്റീൽ ഗാർണേഴ്സ്), റോളിംഗ് ഷട്ടർ / മെറ്റീരിയൽ വിവരങ്ങൾ അറിയാൻ ആഗ്രഹിക്കുന്നു.',
     heroCaptionTop: 'ഗാൽവനൈസ്ഡ് അയൺ റോളിംഗ് ഷട്ടറുകൾ',
     heroCaptionSub: 'തുരുമ്പ് പിടിക്കാത്ത മികച്ച സ്റ്റീൽ',
-    heroFact1Title: 'സൗജന്യ സൈറ്റ് അളവ്',
-    heroFact1Sub: 'കാഞ്ഞങ്ങാട് സമീപ പ്രദേശങ്ങളിൽ',
+    heroFact1Title: 'എല്ലാ കനവും സ്റ്റോക്കിൽ',
+    heroFact1Sub: '18G, 19G, 20G, 21G, 22G',
     heroFact2Title: 'മൊത്തവും ചില്ലറയുമായി',
     heroFact2Sub: 'പട്ടി, സ്പ്രിംഗ്, ചാനൽ & ലോക്കുകൾ',
-    heroFact3Title: 'വേഗത്തിലുള്ള റിപ്പയർ',
+    heroFact3Title: 'വേഗത്തിലുള്ള ഡെലിവറി',
     heroFact3Sub: 'കേരളത്തിലും ദക്ഷിണേന്ത്യയിലും',
 
     trust1Title: 'നേരിട്ടുള്ള മേൽനോട്ടം',
-    trust1Sub: 'ഉടമ മുജീബ് റഹ്മാനുമായി നേരിട്ട് സംസാരിക്കാം',
+    trust1Sub: 'ഉടമയുമായി നേരിട്ട് സംസാരിക്കാം',
     trust2Title: 'കേരളത്തിലെ മഴയ്ക്ക് അനുയോജ്യം',
     trust2Sub: 'തുരുമ്പെടുക്കാത്ത മികച്ച GI സ്റ്റീൽ',
     trust3Title: 'കൃത്യമായ ഷീറ്റ് ഗേജ്',
@@ -525,61 +533,62 @@ export const COPY = {
     trust4Sub: 'എല്ലാം അതിഞ്ഞാലിലെ ഒരു കടയിൽ തന്നെ',
 
     shuttersEyebrow: 'ഞങ്ങളുടെ സേവനങ്ങൾ',
-    shuttersTitle: 'ഷട്ടറുകളും ഫിറ്റിംഗ് സേവനങ്ങളും',
+    shuttersTitle: 'ഷട്ടറുകൾ, മെറ്റീരിയലുകൾ & ഫിറ്റിംഗ്',
     shuttersSubtitle:
       'കടകൾക്കും ഷോറൂമുകൾക്കും ഗോഡൗണുകൾക്കും വീടുകൾക്കും അനുയോജ്യമായ ഷട്ടറുകൾ. ഇന്നത്തെ വില അറിയാൻ വാട്സ്ആപ്പ് ബട്ടൺ അമർത്തുക.',
     filterAll: 'എല്ലാം കാണുക',
     filterShop: 'കടകൾക്ക്',
     filterHeavy: 'വലിയ ഷട്ടറുകൾ',
-    filterService: 'ഫിറ്റിംഗ് & റിപ്പയർ',
+    filterMaterials: 'മെറ്റീരിയലുകളും സ്പെയറുകളും',
     askRateWa: 'വില വാട്സ്ആപ്പിൽ ചോദിക്കാം',
     callShop: 'വിളിക്കാം',
 
     materialsEyebrow: 'മെറ്റീരിയൽസ് & സ്പെയർ പാർട്സ്',
-    materialsTitle: 'ഷട്ടർ മെറ്റീരിയലുകൾ സ്റ്റോക്കുണ്ട്',
+    materialsTitle: 'എല്ലാ ഷട്ടർ മെറ്റീരിയലുകളും സ്റ്റോക്കുണ്ട്',
     materialsSubtitle:
       'കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും കോൺട്രാക്ടർമാർക്കും വെൽഡർമാർക്കും കെട്ടിട ഉടമകൾക്കും ഷട്ടർ സാമഗ്രികൾ ലഭ്യമാക്കുന്നു. അതിഞ്ഞാലിലെ കടയിൽ നിന്ന് മുഴുവൻ ഷട്ടർ സെറ്റോ സ്പെയർ പാർട്സോ വാങ്ങാം.',
     tabWarehouse: 'സ്റ്റീൽ പട്ടികളും ചാനലുകളും',
+    thicknessLabel: 'എല്ലാ കനവും ലഭ്യം:',
     tabSpares: 'സ്പ്രിംഗ്, ലോക്ക് & പാർട്സുകൾ',
     bulkTitle: 'മൊത്തമായി സാധനങ്ങൾ ആവശ്യമുണ്ടോ?',
     bulkDesc:
       'നിങ്ങളുടെ ലിസ്റ്റ് വാട്സ്ആപ്പ് ചെയ്യുകയോ നേരിട്ട് വിളിക്കുകയോ ചെയ്യുക. കൃത്യമായി തയ്യാറാക്കി നൽകുന്നതാണ്.',
     bulkCta: 'ലിസ്റ്റ് വാട്സ്ആപ്പ് ചെയ്യാം',
     bulkWaMsg:
-      'നമസ്കാരം മുജീബ് റഹ്മാൻ (സ്റ്റീൽ ഗാർണേഴ്സ്), ഷട്ടർ മെറ്റീരിയലുകളുടെ വിലയും സ്റ്റോക്കും അറിയാൻ താൽപര്യമുണ്ട്.',
+      'നമസ്കാരം (സ്റ്റീൽ ഗാർണേഴ്സ്), ഷട്ടർ മെറ്റീരിയലുകളുടെ വിലയും സ്റ്റോക്കും അറിയാൻ താൽപര്യമുണ്ട്.',
     colItem: 'സാധനം / സ്പെയർ പാർട്ട്',
     colSpec: 'ലഭ്യമായ അളവ് / ഗേജ്',
     colAction: 'വില അറിയാൻ',
     inquireBtn: 'ചോദിക്കാം',
 
-    ownerEyebrow: 'വിശ്വസ്തമായ നേരിട്ടുള്ള സേവനം',
+    ownerEyebrow: 'വിശ്വസ്തമായ നേരിട്ടുള്ള ഇടപാട്',
     ownerTitle: 'ഇടനിലക്കാരില്ല: ഉടമയുമായി നേരിട്ട് സംസാരിക്കാം',
     ownerQuote:
       '“എല്ലാ ദിവസവും രാവിലെ തുറക്കുകയും രാത്രി കട പൂട്ടി വിശ്വസിച്ച് വീട്ടിലേക്ക് പോകുകയും ചെയ്യുന്ന സുരക്ഷയാണ് ഒരു ഷട്ടർ. നിങ്ങൾ പണം നൽകുന്ന അതേ ഗേജ് ഷീറ്റും ഉറപ്പുള്ള സ്പ്രിംഗും പൂട്ടും കൃത്യതയോടെ ഘടിപ്പിച്ചു നൽകുകയാണ് ഞങ്ങളുടെ ഉറപ്പ്.”',
-    ownerRole: 'ഉടമ, സ്റ്റീൽ ഗാർണേഴ്സ്: അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട്',
+    ownerRole: 'ഉടമ, സ്റ്റീൽ ഗാർണേഴ്സ് · അതിഞ്ഞാൽ, കാഞ്ഞങ്ങാട്',
     ownerPoints: [
       'ഘടിപ്പിക്കുന്നതിന് മുമ്പ് ഷീറ്റിന്റെ കനം നേരിട്ട് ബോധ്യപ്പെടുത്തുന്നു',
       'മെറ്റീരിയലും കൂലിയും ഉൾപ്പെടെ വ്യക്തമായ വില വിവരം',
       'ശബ്ദമില്ലാതെ എളുപ്പത്തിൽ ഉയർത്താൻ കൃത്യമായ ഫിറ്റിംഗ്',
-      'ഭാവിയിൽ ഏത് റിപ്പയറിനും വിളിച്ചാൽ എത്തുന്ന സേവനം',
+      'ഡെലിവറിയ്ക്കും ഫിറ്റിംഗിനും ഫോണിൽ സഹായം ലഭ്യം',
     ],
-    ownerCallCta: 'മുജീബ് റഹ്മാനെ വിളിക്കാം',
+    ownerCallCta: 'ഉടമയുമായി സംസാരിക്കാം',
     processHeading: 'ഓർഡർ ചെയ്യുന്നത് വളരെ എളുപ്പമാണ്: 3 ഘട്ടങ്ങൾ',
     steps: [
       {
         num: '01',
         title: 'വിളിക്കുകയോ വാട്സ്ആപ്പ് ചെയ്യുകയോ',
-        desc: '+91 98471 33527 എന്ന നമ്പറിൽ ഏകദേശ അളവോ റിപ്പയർ ആവശ്യമോ അറിയിക്കുക.',
+        desc: '+91 98471 33527 എന്ന നമ്പറിൽ ഏകദേശ അളവോ ആവശ്യമായ മെറ്റീരിയലുകളോ ഡെലിവറി സ്ഥലമോ അറിയിക്കുക.',
       },
       {
         num: '02',
-        title: 'സൗജന്യ സൈറ്റ് അളവ്',
-        desc: 'കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും സൈറ്റ് സന്ദർശനം ക്രമീകരിച്ച് കൃത്യമായ വില നൽകും. കാഞ്ഞങ്ങാട് പരിസരത്ത് സൗജന്യ അളവെടുപ്പ്.',
+        title: 'ഓർഡറും വിലയും ഉറപ്പാക്കുക',
+        desc: 'ഡിസ്പാച്ചിന് മുമ്പ് കൃത്യമായ ആകെ വില, ഷീറ്റ് കനം, ഡെലിവറി സമയം എന്നിവ ഉറപ്പാക്കും.',
       },
       {
         num: '03',
-        title: 'വിതരണവും വൃത്തിയുള്ള ഫിറ്റിംഗും',
-        desc: 'നല്ല ഗുണമേന്മയുള്ള ഷട്ടർ ഘടിപ്പിച്ച് ലോക്കും ഗ്രീസിംഗും പരിശോധിച്ച് കൈമാറുന്നു.',
+        title: 'വേഗത്തിലുള്ള ഡെലിവറിയും ഫിറ്റിംഗും',
+        desc: 'ശരിയായ ഗേജിലുള്ള ഷട്ടറുകളും മെറ്റീരിയലുകളും കൃത്യസമയത്ത് എത്തിച്ച് ലോക്ക്, ഗ്രീസിംഗ്, ബാലൻസ് പരിശോധനയോടെ ശരിയായി ഘടിപ്പിച്ചു നൽകും.',
       },
     ],
 
@@ -603,7 +612,7 @@ export const COPY = {
     estSqFt: 'സ്ക്വ. ഫീറ്റ്',
     estFeet: 'അടി',
     estRateNote:
-      'സ്റ്റീൽ വില ദിവസേന മാറുന്നതിനാൽ ഇന്നത്തെ കൃത്യമായ നിരക്ക് അറിയാൻ ഈ വിവരം വാട്സ്ആപ്പ് ചെയ്യുക. കാഞ്ഞങ്ങാട് പരിസരത്ത് സൗജന്യ സൈറ്റ് അളവ്; കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും സന്ദർശനത്തിന് വിളിക്കാം.',
+      'സ്റ്റീൽ വില ദിവസേന മാറുന്നതിനാൽ ഇന്നത്തെ കൃത്യമായ നിരക്ക് അറിയാൻ ഈ വിവരം വാട്സ്ആപ്പ് ചെയ്യുക. 18G, 19G, 20G, 21G, 22G എന്നിങ്ങനെ എല്ലാ കനവും ലഭ്യമാണ്; ഡിസ്പാച്ചിന് മുമ്പ് കനവും ഡെലിവറി സമയവും ഉറപ്പാക്കും.',
     estSendWa: 'വിവരങ്ങൾ വാട്സ്ആപ്പ് ചെയ്യാം',
     estWideTip:
       'വീതിയോ ഉയരമോ കൂടുതലുള്ളതിനാൽ എളുപ്പത്തിനും സുരക്ഷയ്ക്കുമായി 18 ഗേജ് സ്റ്റീലും ഗിയർ അല്ലെങ്കിൽ മോട്ടോർ സംവിധാനവും നല്ലതായിരിക്കും.',
@@ -614,15 +623,16 @@ export const COPY = {
     contactEyebrow: 'കടയിലേക്ക് വരാം അല്ലെങ്കിൽ വിളിക്കാം',
     contactTitle: 'ബന്ധപ്പെടാനുള്ള വിവരങ്ങൾ',
     contactSubtitle:
-      'കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിലെ കടയിൽ നേരിട്ട് വരാം. കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും സേവനത്തിനായി വിളിക്കാം; നമ്പർ നൽകിയാൽ ഞങ്ങൾ തിരിച്ചു വിളിക്കും.',
-    labelOwner: 'ഉടമ',
+      'കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിലെ കടയിൽ നേരിട്ട് വരാം. കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും ഷട്ടറുകളും എല്ലാ ഷട്ടർ മെറ്റീരിയലുകളും ഡെലിവറി ചെയ്യുന്നു; നമ്പർ നൽകിയാൽ ഞങ്ങൾ തിരിച്ചു വിളിക്കും.',
+    ownerDisplay: 'ഉടമ',
+    labelOwner: 'ഉടമ / ഉടമസ്ഥൻ',
     labelPhone: 'ഫോൺ & വാട്സ്ആപ്പ്',
     copyNumber: 'നമ്പർ കോപ്പി ചെയ്യുക',
     copiedNumber: 'കോപ്പി ചെയ്തു!',
     labelAddress: 'കടയുടെ വിലാസം',
     labelHours: 'പ്രവർത്തന സമയം',
-    hoursDetail: 'തിങ്കൾ – ശനി: രാവിലെ 8:30 – വൈകിട്ട് 7:00',
-    hoursSunday: 'ഞായർ: അടിയന്തര റിപ്പയർ കോളുകൾ മാത്രം',
+    hoursDetail: 'തിങ്കൾ – ശനി: രാവിലെ 9:00 – വൈകിട്ട് 6:00',
+    hoursSunday: 'ഞായർ: അവധി',
     labelAreas: 'സേവനം ലഭിക്കുന്ന സ്ഥലങ്ങൾ',
     openMaps: 'ഗൂഗിൾ മാപ്പിൽ കാണുക',
 
@@ -635,7 +645,7 @@ export const COPY = {
     fieldPlace: 'സ്ഥലം',
     fieldPlacePlaceholder: 'ഉദാ: കാഞ്ഞങ്ങാട്, കൊച്ചി, ബെംഗളൂരു',
     fieldNeed: 'എന്താണ് ആവശ്യം?',
-    needs: ['പുതിയ ഷട്ടർ', 'ഷട്ടർ മെറ്റീരിയലുകൾ', 'ഷട്ടർ റിപ്പയർ', 'മോട്ടോറൈസ്ഡ് ഷട്ടർ'],
+    needs: ['പുതിയ ഷട്ടർ', 'എല്ലാ ഷട്ടർ മെറ്റീരിയലുകളും', 'ഷട്ടർ ഫിറ്റിംഗ്', 'മോട്ടോറൈസ്ഡ് ഷട്ടർ'],
     fieldNote: 'ഏകദേശ അളവ് / കുറിപ്പ് (നിർബന്ധമില്ല)',
     fieldNotePlaceholder: 'ഉദാ: 2 കട ഷട്ടർ, ഏകദേശം 10 × 8 അടി',
     formSubmit: 'വിവരം തയ്യാറാക്കുക',
@@ -644,12 +654,12 @@ export const COPY = {
     formErrorPlace: 'ദയവായി കേരളത്തിലോ ദക്ഷിണേന്ത്യയിലോ ഉള്ള നിങ്ങളുടെ സ്ഥലം നൽകുക.',
     formSuccessTitle: 'സന്ദേശം അയയ്ക്കാൻ തയ്യാറാണ്',
     formSuccessDesc:
-      'വേഗത്തിൽ മറുപടി ലഭിക്കാൻ താഴെയുള്ള പച്ച ബട്ടൺ അമർത്തി വാട്സ്ആപ്പ് വഴി മുജീബ് റഹ്മാന് അയയ്ക്കുക, അല്ലെങ്കിൽ നേരിട്ട് വിളിക്കുക.',
+      'വേഗത്തിൽ മറുപടി ലഭിക്കാൻ താഴെയുള്ള പച്ച ബട്ടൺ അമർത്തി വാട്സ്ആപ്പ് വഴി ഞങ്ങൾക്ക് അയയ്ക്കുക, അല്ലെങ്കിൽ നേരിട്ട് വിളിക്കുക.',
     formSendNowWa: 'ഇപ്പോൾ വാട്സ്ആപ്പിൽ അയയ്ക്കാം',
     formReset: 'തിരുത്താൻ',
 
     footerNote:
-      'കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിൽ നിന്ന് കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും ഗുണമേന്മയുള്ള GI റോളിംഗ് ഷട്ടറുകൾ, മൊത്ത-ചില്ലറ മെറ്റീരിയലുകൾ, മോട്ടോറൈസ്ഡ് ഷട്ടറുകൾ, പുതിയ ഫിറ്റിംഗ്, റിപ്പയർ സേവനങ്ങൾ.',
+      'കാഞ്ഞങ്ങാട് അതിഞ്ഞാലിൽ നിന്ന് കേരളത്തിലുടനീളവും ദക്ഷിണേന്ത്യയിലും 18G മുതൽ 22G വരെ എല്ലാ കനത്തിലും ഗുണമേന്മയുള്ള GI റോളിംഗ് ഷട്ടറുകൾ, എല്ലാ ഷട്ടർ മെറ്റീരിയലുകളും സ്പെയർ പാർട്സുകളും, മോട്ടോറൈസ്ഡ് ഷട്ടറുകൾ, പുതിയ ഫിറ്റിംഗ് എന്നിവ ഡെലിവറി ചെയ്യുന്നു.',
     footerQuickLinks: 'പ്രധാന ഭാഗങ്ങൾ',
     footerDirect: 'നേരിട്ട് ബന്ധപ്പെടാൻ',
     footerRights: 'എല്ലാ അവകാശങ്ങളും നിക്ഷിപ്തം.',

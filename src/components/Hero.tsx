@@ -1,6 +1,7 @@
 import { Phone, Ruler, ShieldCheck, UserCheck, Wrench } from 'lucide-react';
 import { BUSINESS, COPY, type Lang, buildWhatsAppUrl } from '../data/business';
 import { WhatsAppIcon } from './Icons';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface HeroProps {
   lang: Lang;
@@ -38,7 +39,12 @@ export function Hero({ lang }: HeroProps) {
               {t.heroTitle}
             </h1>
 
-            <p className="mt-5 text-[17px] sm:text-[19px] leading-[1.6] text-ink-muted max-w-xl">
+            <p className="mt-4 flex items-start gap-2 text-[16px] font-extrabold leading-snug text-rust sm:text-[17px]">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+              <span>{t.tagline}</span>
+            </p>
+
+            <p className="mt-3 text-[17px] sm:text-[19px] leading-[1.6] text-ink-muted max-w-xl">
               {t.heroSubtitle}
             </p>
 
@@ -81,10 +87,11 @@ export function Hero({ lang }: HeroProps) {
           <div className="lg:col-span-6">
             <figure className="overflow-hidden rounded-lg border border-rule-strong bg-steel shadow-sm">
               <div className="aspect-[16/11] w-full overflow-hidden bg-galv">
-                <img
-                  src="./images/hero-shutter.jpg"
+                <ResponsiveImage
+                  name="hero-shutter"
+                  eager
+                  sizes="(min-width: 1024px) 580px, 100vw"
                   alt="Newly fitted galvanized iron rolling shutters on a commercial shopfront in Kerala"
-                  fetchPriority="high"
                   className="w-full h-full object-cover object-center"
                 />
               </div>
@@ -93,7 +100,6 @@ export function Hero({ lang }: HeroProps) {
                   {t.heroCaptionTop}
                 </span>
                 <span className="text-[14px] text-white/85 sm:text-right">
-                  <span className="inline-block">18G &middot; 20G &middot; 22G</span>{' '}
                   <span className="inline-block">{t.heroCaptionSub}</span>
                 </span>
               </figcaption>

@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { COPY, MATERIAL_ITEMS, type Lang, buildWhatsAppUrl } from '../data/business';
+import {
+  COPY,
+  MATERIAL_ITEMS,
+  THICKNESS_OPTIONS,
+  type Lang,
+  buildWhatsAppUrl,
+} from '../data/business';
 import { WhatsAppIcon } from './Icons';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface MaterialsSectionProps {
   lang: Lang;
@@ -27,6 +34,17 @@ export function MaterialsSection({ lang }: MaterialsSectionProps) {
           <p className="mt-3 text-[17px] sm:text-[18px] text-ink-muted leading-relaxed">
             {t.materialsSubtitle}
           </p>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <span className="text-[15px] font-bold text-steel">{t.thicknessLabel}</span>
+            {THICKNESS_OPTIONS.map((gauge) => (
+              <span
+                key={gauge}
+                className="inline-flex min-h-[34px] items-center rounded-md border border-rule-strong bg-surface px-3 text-[15px] font-extrabold text-steel tabular-nums"
+              >
+                {gauge}
+              </span>
+            ))}
+          </div>
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -60,13 +78,13 @@ export function MaterialsSection({ lang }: MaterialsSectionProps) {
               </div>
 
               <div className="aspect-[16/10] w-full bg-galv overflow-hidden">
-                <img
+                <ResponsiveImage
                   key={photoTab}
-                  src={photoTab === 'warehouse' ? './images/shutter-materials.jpg' : './images/shutter-spares.jpg'}
+                  name={photoTab === 'warehouse' ? 'shutter-materials' : 'shutter-spares'}
                   alt={photoTab === 'warehouse'
                     ? 'Bundled galvanized iron rolling shutter slat strips, side channels, pipes, and red-oxide angle bars'
                     : 'Rolling shutter spare parts including coiled helical tension springs, pulley box, center lock with keys, bearings, and brackets'}
-                  loading="lazy"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
                   className="photo-change w-full h-full object-cover object-center"
                 />
               </div>
@@ -100,7 +118,7 @@ export function MaterialsSection({ lang }: MaterialsSectionProps) {
 
             <ul className="divide-y divide-rule">
               {MATERIAL_ITEMS.map((item) => {
-                const msg = `Hello Mujeeb Rahman (Steel Garners), please share today's price and stock for: ${item.nameEn} (${item.specEn}).`;
+                const msg = `Hello Steel Garners, please share today's price and stock for: ${item.nameEn} (${item.specEn}).`;
                 return (
                   <li
                     key={item.nameEn}

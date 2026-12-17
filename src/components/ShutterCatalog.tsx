@@ -9,6 +9,7 @@ import {
   buildWhatsAppUrl,
 } from '../data/business';
 import { WhatsAppIcon } from './Icons';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface ShutterCatalogProps {
   lang: Lang;
@@ -22,7 +23,7 @@ export function ShutterCatalog({ lang }: ShutterCatalogProps) {
     { key: 'all', label: t.filterAll },
     { key: 'shop', label: t.filterShop },
     { key: 'heavy', label: t.filterHeavy },
-    { key: 'service', label: t.filterService },
+    { key: 'materials', label: t.filterMaterials },
   ];
 
   const visibleItems =
@@ -103,10 +104,10 @@ export function ShutterCatalog({ lang }: ShutterCatalogProps) {
               className="flex flex-col rounded-lg border border-rule bg-canvas overflow-hidden"
             >
               <div className="aspect-[16/10] w-full overflow-hidden bg-galv border-b border-rule">
-                <img
-                  src={item.image}
+                <ResponsiveImage
+                  name={item.image}
                   alt={lang === 'ml' ? item.imageAltMl : item.imageAltEn}
-                  loading="lazy"
+                  sizes="(min-width: 768px) 600px, 100vw"
                   className="w-full h-full object-cover object-center"
                 />
               </div>
