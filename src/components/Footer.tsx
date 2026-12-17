@@ -26,6 +26,7 @@ export function Footer({ lang }: FooterProps) {
                 <p className="text-[14px] text-white/80">{t.brandSub}</p>
               </div>
             </div>
+            <p className="mt-3 text-[15px] font-bold text-[#F28C5E]">{t.tagline}</p>
             <p className="mt-4 text-[16px] text-white/80 leading-relaxed max-w-md">
               {t.footerNote}
             </p>
@@ -64,9 +65,7 @@ export function Footer({ lang }: FooterProps) {
               {t.footerDirect}
             </p>
             <div className="mt-3.5 space-y-3 text-[16px]">
-              <p className="font-bold text-white">
-                {t.labelOwner}: {BUSINESS.owner}
-              </p>
+              <p className="font-bold text-white">{t.ownerDisplay}</p>
               <a
                 href={BUSINESS.telHref}
                 className="inline-flex items-center gap-2 font-extrabold text-[20px] text-white hover:text-[#F28C5E] tabular-nums transition-colors"

@@ -1,5 +1,6 @@
 import { CheckCircle2, Phone } from 'lucide-react';
 import { BUSINESS, COPY, type Lang } from '../data/business';
+import { ResponsiveImage } from './ResponsiveImage';
 
 interface OwnerAndProcessProps {
   lang: Lang;
@@ -14,10 +15,10 @@ export function OwnerAndProcess({ lang }: OwnerAndProcessProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-5">
             <div className="aspect-[4/5] max-w-md mx-auto lg:max-w-none overflow-hidden rounded-lg border border-rule-strong bg-galv">
-              <img
-                src="./images/fitting-technician.jpg"
+              <ResponsiveImage
+                name="fitting-technician"
                 alt="Technician checking vertical alignment of a galvanized rolling shutter guide channel with a spirit level"
-                loading="lazy"
+                sizes="(min-width: 1024px) 40vw, 448px"
                 className="w-full h-full object-cover object-top"
               />
             </div>

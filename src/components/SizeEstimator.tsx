@@ -118,7 +118,7 @@ export function SizeEstimator({ lang }: SizeEstimatorProps) {
         : 'സ്പ്രിംഗ് സഹായത്തോടെ കൈകൊണ്ട് ഉയർത്തുന്നത്';
 
   const whatsappSummary = [
-    `Hello Mujeeb Rahman (Steel Garners, Athinhal),`,
+    `Hello Steel Garners (Athinhal),`,
     `Please share today's approximate rate for:`,
     `- Shutter Type: ${selectedTypeObj.labelEn}`,
     `- Size: ${widthFt} ft (W) x ${heightFt} ft (H)`,

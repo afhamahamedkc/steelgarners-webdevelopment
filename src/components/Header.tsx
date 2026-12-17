@@ -50,7 +50,7 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
   ];
 
   return (
-    <header ref={header} className="sticky top-0 z-40">
+    <header ref={header} className="sticky top-0 z-50">
       <a
         href="#main-content"
         onClick={() => setMenuOpen(false)}
@@ -185,7 +185,7 @@ export function Header({ lang, onToggleLang }: HeaderProps) {
               </a>
             </div>
             <p className="mt-3 text-center text-sm text-ink-muted">
-              {t.topHours} · {BUSINESS.owner}
+              {t.topHours} · {t.ownerDisplay}
             </p>
           </div>
         )}

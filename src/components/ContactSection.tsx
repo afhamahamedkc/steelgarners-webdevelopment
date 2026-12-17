@@ -90,7 +90,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
 
   const selectedNeedEn = COPY.en.needs[needIndex] ?? COPY.en.needs[0];
   const callbackWhatsAppMessage = [
-    `Hello Mujeeb Rahman (Steel Garners, Athinhal),`,
+    `Hello Steel Garners (Athinhal),`,
     `Please call me back regarding: ${selectedNeedEn}`,
     `- Name: ${name.trim()}`,
     `- Mobile: ${phone.trim()}`,
@@ -217,7 +217,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
 
             <div className="rounded-lg border border-rule-strong overflow-hidden bg-galv">
               <iframe
-                title="Map showing Steel Garners, Ahingal, Kanhangad, Kerala"
+                title="Map showing Steel Garners, Athinhal, Kanhangad, Kerala"
                 src={BUSINESS.mapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
