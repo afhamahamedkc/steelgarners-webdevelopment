@@ -220,7 +220,8 @@ export function ContactSection({ lang }: ContactSectionProps) {
                 title="Map showing Steel Garners, Athinhal, Kanhangad, Kerala"
                 src={BUSINESS.mapsEmbedUrl}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin"
+                sandbox="allow-scripts allow-same-origin"
                 className="w-full h-64 sm:h-72 border-0 block"
               />
             </div>
@@ -313,6 +314,9 @@ export function ContactSection({ lang }: ContactSectionProps) {
                       type={field.id === 'phone' ? 'tel' : 'text'}
                       autoComplete={field.autoComplete}
                       required
+                      maxLength={field.id === 'phone' ? 20 : field.id === 'name' ? 80 : 120}
+                      inputMode={field.id === 'phone' ? 'tel' : 'text'}
+                      pattern={field.id === 'phone' ? '[+]?[0-9 ()-]{10,20}' : undefined}
                       value={field.value}
                       aria-invalid={error === field.id}
                       aria-describedby={error === field.id ? 'cb-error' : undefined}
@@ -364,6 +368,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   <textarea
                     id="cb-note"
                     rows={3}
+                    maxLength={500}
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder={t.fieldNotePlaceholder}
